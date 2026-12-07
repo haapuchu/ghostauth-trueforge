@@ -12,7 +12,7 @@ Built for **Code Relay 5.0 (IIT Bhubaneswar) — Agentic AI & Automation** on **
   2. `inbox-signals-mcp` (`:8102/mcp`) — Paginated inbox digest/search + 65 KB `dump_all_inbox_signals` across 135 synthetic receipts, 2FA OTPs, upcoming trial renewals, and newsletters; executes gated `unsubscribe_sender` and `send_erasure_request` (with full DPDP Act 2023 / GDPR Art. 17 `email_subject` & `email_body` previewed during approval).
   3. `breach-intel-mcp` (`:8103/mcp`) — Checks synthetic `.example` breach/timeout fixtures (`503 RATE_LIMIT_TIMEOUT` on `legacydocs.example` / `oldforum.example`) **plus** live public Have I Been Pwned (`/api/v3/breaches`) lookup for real domains, and vendor privacy contact discovery.
   4. `audit-verifier-mcp` (`:8104/mcp`) — Deterministic Python footprint correlation fallback and persistent cross-run user preference memory in `data/runtime_state.json`.
-- **TrueForge Skill & Daytona Sandbox (`skills/digital-hygiene-audit/SKILL.md`)**: Mounted into TrueForge's Daytona sandbox (`/opt/tfy/skills/digital-hygiene-audit`), running [score_audit.py](skills/digital-hygiene-audit/scripts/score_audit.py) via TrueForge Code Mode (`mcp_client.call_tool`).
+- **TrueForge Skill & Daytona Sandbox (`skills/digital-hygiene-audit/SKILL.md`)**: Mounted into TrueForge's Daytona sandbox (`/opt/tf/skills/digital-hygiene-audit`), running [score_audit.py](skills/digital-hygiene-audit/scripts/score_audit.py) via TrueForge Code Mode (`mcp_client.call_tool`).
 
 ## Quick Run (Local Free-Tier Mode)
 
