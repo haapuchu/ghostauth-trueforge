@@ -35,8 +35,8 @@ const MCP_SERVERS = [
 function buildInstructions({ sandboxReady, skillAttached }) {
   const discoveryAndScoringBlock = sandboxReady && skillAttached
     ? `2. MANDATORY DAYTONA SANDBOX + SKILL.MD + SUB-AGENT:
-   - Do NOT call \`list_oauth_grants\`, \`dump_all_inbox_signals\`, or \`check_domain_breaches\` directly via \`call_tool\` in the root thread.
-   - Instead, immediately use Daytona \`exec\` to read the mounted skill (note: TrueForge mounts git skills under \`/opt/tf/skills/${SKILL_NAME}/SKILL.md\`) and run ONE Python script importing \`score_footprint\` from \`/opt/tf/skills/${SKILL_NAME}/scripts/score_audit.py\` with \`mcp_client.call_tool(..., body={...})\` for \`list_oauth_grants\`, \`dump_all_inbox_signals\`, \`check_domain_breaches\`, and \`recall_user_preferences\`. Print ONLY \`json.dumps(score_footprint(state, breaches), indent=2)\`.
+   - Do NOT call \`list_oauth_grants\`, \`dump_all_inbox_signals\`, \`check_domain_breaches\`, \`list_tools\`, or \`get_tool_output_schema\` directly in the root thread.
+   - Instead, immediately use Daytona \`exec\` to read \`/opt/tf/skills/${SKILL_NAME}/SKILL.md\` and run its ONE exact Python Code Mode script (importing \`score_footprint\` from \`/opt/tf/skills/${SKILL_NAME}/scripts/score_audit.py\`, passing \`body={...}\` to \`mcp_client.call_tool\`). Never run extra probe scripts.
    - In the SAME turn, spawn 1 parallel sub-agent (\`evidence-verifier\`) with explicit instructions: "Call \`get_inbox_summary\` on \`inbox-signals-mcp\` once via \`call_tool\` and return a short summary of active 2FA/orders and trial renewals. Do NOT use \`exec\` or run Python inside the sub-agent."`
     : `2. PARALLEL SUB-AGENTS: Spawn 2 parallel sub-agents to keep raw payloads out of root context:
    - \`oauth-breach-scout\`: Calls \`list_oauth_grants\` (identity-oauth-mcp) and \`check_domain_breaches\` (breach-intel-mcp) passing the list of non-whitelisted domains as \`{ "domains": [...] }\`. Return a concise summary noting any \`RATE_LIMIT_TIMEOUT\` (503) domains as \`UNVERIFIED\`.

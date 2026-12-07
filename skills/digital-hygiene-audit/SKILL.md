@@ -21,7 +21,7 @@ Follow this exact procedure whenever running a personal digital footprint, breac
 - Never re-send erasure emails to domains already inside `pending_erasure_requests` within their 30-day SLA window (`PENDING_SLA`).
 
 ## 2. Deterministic Sandbox Correlation (Code Mode)
-When **sandbox is enabled**, run ONE Python script inside Daytona using the mounted skill at `/opt/tf/skills/digital-hygiene-audit/scripts/score_audit.py` (do NOT guess `/opt/tfy/...`; check `/opt/tf/skills/digital-hygiene-audit` first). Never `cat` raw JSON files to stdout (stdout must stay compact):
+When **sandbox is enabled**, execute ONE Python script inside Daytona using `/opt/tf/skills/digital-hygiene-audit/scripts/score_audit.py`. Do NOT run `list_tools`, `get_tool_output_schema`, or separate schema-probe scripts first — all 4 tool names and schemas are already exact below. Never `cat` raw JSON files to stdout (stdout must stay compact):
 ```python
 import asyncio, json, os, sys
 skill_scripts = "/opt/tf/skills/digital-hygiene-audit/scripts"
