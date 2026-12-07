@@ -5,6 +5,7 @@
 
 # Dependencies & virtualenvs
 node_modules/
+dist/
 .venv/
 venv/
 __pycache__/

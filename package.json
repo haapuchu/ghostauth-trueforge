@@ -8,6 +8,8 @@
     "fixtures": "python scripts/generate_fixtures.py",
     "start:mcp": "node src/mcp/start-all.mjs",
     "start:trueforge": "powershell -ExecutionPolicy Bypass -File scripts/start-trueforge.ps1",
+    "start:ui": "npm --prefix web run dev",
+    "build:ui": "npm --prefix web run build",
     "test:mcp": "node scripts/test-mcp.mjs",
     "setup:trueforge": "node src/setup-trueforge.mjs"
   },

@@ -12,6 +12,7 @@ Built for **Code Relay 5.0 (IIT Bhubaneswar) — Agentic AI & Automation** on **
   2. `inbox-signals-mcp` (`:8102/mcp`) — Paginated inbox digest/search + 65 KB `dump_all_inbox_signals` across 135 synthetic receipts, 2FA OTPs, upcoming trial renewals, and newsletters; executes gated `unsubscribe_sender` and `send_erasure_request` (with full DPDP Act 2023 / GDPR Art. 17 `email_subject` & `email_body` previewed during approval).
   3. `breach-intel-mcp` (`:8103/mcp`) — Checks synthetic `.example` breach/timeout fixtures (`503 RATE_LIMIT_TIMEOUT` on `legacydocs.example` / `oldforum.example`) **plus** live public Have I Been Pwned (`/api/v3/breaches`) lookup for real domains, and vendor privacy contact discovery.
   4. `audit-verifier-mcp` (`:8104/mcp`) — Deterministic Python footprint correlation fallback and persistent cross-run user preference memory in `data/runtime_state.json`.
+- **GhostAuth Forensic Web Console (`web/` via `@truefoundry/trueforge-sdk`)**: Archival forensic security UI (`http://localhost:5173`) displaying the live 28-app Connected Footprint Ledger, 30d DPDP/GDPR SLA tracker, custom domain live HIBP import, real-time TrueForge/Daytona SSE telemetry, interactive conflict disambiguation cards, and `Allow / Deny` tool approval gates with legal email previews.
 - **TrueForge Skill & Daytona Sandbox (`skills/digital-hygiene-audit/SKILL.md`)**: Mounted into TrueForge's Daytona sandbox (`/opt/tf/skills/digital-hygiene-audit`), running [score_audit.py](skills/digital-hygiene-audit/scripts/score_audit.py) via TrueForge Code Mode (`mcp_client.call_tool`).
 
 ## Quick Run (Local Free-Tier Mode)
@@ -35,9 +36,13 @@ Built for **Code Relay 5.0 (IIT Bhubaneswar) — Agentic AI & Automation** on **
    ```powershell
    npm run setup:trueforge
    ```
-5. Open `http://localhost:8790`, select **Agents → `ghostauth`**, and run:
-   > *"Audit my digital footprint, catch any breached or dormant high-risk apps and silent trial traps, resolve conflicts with me first, ask my approval before revoking or sending erasure notices, and give me a <2-minute action report."*
-6. Reset synthetic state anytime between demo runs:
+5. Launch the **GhostAuth Forensic Web Console** in Terminal 3:
+   ```powershell
+   npm --prefix web install
+   npm run start:ui
+   ```
+   Open **`http://localhost:5173`** and click **Run Footprint Audit** (or inspect TrueForge's native runtime UI at `http://localhost:8790`).
+6. Reset synthetic state anytime between demo runs (or click **Reset Demo** in the top bar):
    ```powershell
    npm run fixtures
    ```
