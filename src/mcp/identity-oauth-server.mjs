@@ -163,6 +163,79 @@ export function startIdentityOAuthServer(port = 8101) {
           });
         }
       );
+
+      server.registerTool(
+        'import_oauth_grants',
+        {
+          description:
+            'Import custom OAuth app grants (e.g. pasted user export or real domain list) into the active audit session so GhostAuth can evaluate custom apps alongside or instead of default fixtures.',
+          inputSchema: {
+            grants: z
+              .array(
+                z.object({
+                  app_name: z.string().min(1),
+                  domain: z.string().min(1),
+                  scopes: z.array(z.string()).default(['profile.email']),
+                  category: z.string().optional(),
+                  last_token_refresh: z
+                    .string()
+                    .optional()
+                    .describe('ISO timestamp (defaults to 240 days ago if unknown)'),
+                  privacy_email: z.string().optional(),
+                })
+              )
+              .min(1),
+            mode: z
+              .enum(['append', 'replace'])
+              .optional()
+              .describe('append (default) adds to current grants; replace audits only the imported grants'),
+          },
+          annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
+        },
+        async ({ grants, mode = 'append' }) => {
+          const state = loadRuntimeState();
+          const fallbackRefresh = new Date(Date.now() - 240 * 86_400_000).toISOString();
+          const existing = mode === 'replace' ? [] : (state.oauth_grants ?? []);
+          const startIdx = existing.length + 1;
+
+          const normalized = grants.map((g, idx) => {
+            const domain = g.domain.trim().toLowerCase();
+            return {
+              grant_id: `custom-${String(startIdx + idx).padStart(3, '0')}`,
+              app_name: g.app_name.trim(),
+              domain,
+              category: g.category ?? 'imported',
+              scopes: g.scopes?.length ? g.scopes : ['profile.email'],
+              granted_at: g.last_token_refresh ?? fallbackRefresh,
+              last_token_refresh: g.last_token_refresh ?? fallbackRefresh,
+              revoke_endpoint_behavior: 'ok',
+              privacy_email: g.privacy_email ?? `privacy@${domain}`,
+              notes: 'Imported custom OAuth grant',
+            };
+          });
+
+          state.oauth_grants = [...existing, ...normalized];
+          appendAuditLog(state, {
+            action: 'import_oauth_grants',
+            mode,
+            imported_count: normalized.length,
+            domains: normalized.map((n) => n.domain),
+          });
+          saveRuntimeState(state);
+
+          return jsonToolResult({
+            ok: true,
+            mode,
+            imported_count: normalized.length,
+            total_grants: state.oauth_grants.length,
+            imported: normalized.map(({ grant_id, app_name, domain }) => ({
+              grant_id,
+              app_name,
+              domain,
+            })),
+          });
+        }
+      );
     },
   });
 }

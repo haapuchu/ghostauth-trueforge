@@ -11,28 +11,31 @@ const BASE_URL = process.env.TRUEFORGE_BASE_URL ?? 'http://localhost:8790';
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const STATE_PATH = path.join(ROOT_DIR, 'data', 'runtime_state.json');
 
-const PROMPT =
-  'Audit my digital footprint, catch any breached or dormant high-risk apps and silent trial traps, resolve active dependency conflicts with me first, ask my approval before revoking or sending erasure notices, and give me a <2-minute action report.';
+const RUN1_PROMPT =
+  'Audit my digital footprint, catch any breached or dormant high-risk apps and silent trial traps, resolve active dependency conflicts with me first, ask my approval before revoking or sending erasure notices (including full email_subject and email_body), and give me a <2-minute action report.';
 
-async function main() {
-  const client = new TrueForge({ baseUrl: BASE_URL, timeoutInSeconds: 300 });
+const RUN2_PROMPT =
+  'Run a follow-up digital hygiene audit now. Confirm which risks are already resolved or tracked under 30-day SLA from memory, keep my whitelisted apps untouched, and summarize the next remaining high-risk item without re-sending duplicate erasure notices.';
+
+async function runAuditSession(client, prompt, { denyFirstMatch = [] } = {}) {
   const { data: session } = await client.sessions.create({
     agent: { name: 'ghostauth' },
   });
-  console.log(`Created TrueForge session: ${session.id}`);
+  console.log(`\nCreated TrueForge session: ${session.id}`);
 
   const events = new Map();
   const subagents = [];
-  const toolCalls = [];
-  const toolResponses = [];
   const approvalPauses = [];
   const questionPauses = [];
+  const deniedCalls = [];
+  const erasureApprovalsWithBody = [];
   let sandboxCreatedId = null;
 
   let turnId;
   let lastEventId;
   let finalStatus = '';
   let finalOutput = '';
+  let deniedOne = false;
 
   async function processStream(stream) {
     const pendingApprovals = [];
@@ -61,8 +64,7 @@ async function main() {
       } else if (event.type === 'thread.done') {
         console.log(`[subagent.done] ${event.threadId} -> ${event.state?.status}`);
       } else if (event.type === 'tool.response') {
-        toolResponses.push(event);
-        const preview = String(event.content ?? '').slice(0, 180).replace(/\s+/g, ' ');
+        const preview = String(event.content ?? '').slice(0, 170).replace(/\s+/g, ' ');
         console.log(`[tool.response] (${event.threadId}) ${preview}`);
       } else if (event.type === 'tool.approval_required') {
         pendingApprovals.push(event);
@@ -85,7 +87,7 @@ async function main() {
   }
 
   let currentStream = await client.sessions.createTurnStream(session.id, {
-    input: [{ type: 'user.message', content: PROMPT }],
+    input: [{ type: 'user.message', content: prompt }],
   });
 
   let pauseCycles = 0;
@@ -106,21 +108,16 @@ async function main() {
           : undefined;
         const args = call?.function?.arguments ? JSON.parse(call.function.arguments) : {};
         console.log(`\n[PAUSE: ask_user_question] ${args.question ?? JSON.stringify(args)}`);
-        if (Array.isArray(args.options)) {
-          console.log('  Options:', args.options);
-        }
+        if (Array.isArray(args.options)) console.log('  Options:', args.options);
         questionPauses.push(args);
 
         const qLower = String(args.question ?? '').toLowerCase();
-        let answer =
-          'Proceed immediately with invoking the gated tool calls so I can review and approve them.';
+        let answer = 'Proceed immediately with invoking the gated tool calls so I can review and approve them.';
         if (qLower.includes('pixelcart') || qLower.includes('conflict')) {
           const keepOpt = Array.isArray(args.options)
             ? args.options.find((o) => String(o).toLowerCase().includes('keep') || String(o).toLowerCase().includes('whitelist'))
             : undefined;
-          answer =
-            keepOpt ??
-            'Keep and whitelist PixelCart Deals because my prepaid order is in transit; I will rotate its password manually.';
+          answer = keepOpt ?? 'Keep and whitelist PixelCart Deals because my prepaid order is in transit; I will rotate its password manually.';
         } else if (Array.isArray(args.options) && args.options.length > 0) {
           answer = String(args.options[0]);
         }
@@ -144,20 +141,34 @@ async function main() {
         const argsStr = call?.function?.arguments ?? '{}';
         console.log(`\n[PAUSE: tool.approval_required] ${name} args=${argsStr}`);
         approvalPauses.push({ name, args: argsStr });
-        toolCalls.push(name);
 
-        // Allow critical revocations, trial unsubscribes, and DPDP erasure fallbacks.
-        // Intentionally DENY LegacyDocs Viewer (oauth-004) or PixelCart (oauth-003) to test the Deny path!
-        const shouldDeny =
-          argsStr.includes('oauth-003') ||
-          argsStr.includes('pixelcart') ||
-          argsStr.includes('oauth-004');
+        if (argsStr.includes('send_erasure_request')) {
+          try {
+            const parsed = JSON.parse(argsStr);
+            const inp = parsed.input ?? parsed;
+            if (inp.email_subject && inp.email_body) {
+              erasureApprovalsWithBody.push(inp.domain);
+            }
+          } catch {
+            // ignore parse edge
+          }
+        }
+
+        const isProtectedPixelcart = argsStr.includes('oauth-003') || argsStr.includes('pixelcart');
+        const matchesDenyTarget =
+          !deniedOne && denyFirstMatch.some((needle) => argsStr.includes(needle));
+        const shouldDeny = isProtectedPixelcart || matchesDenyTarget;
+        if (matchesDenyTarget) {
+          deniedOne = true;
+          deniedCalls.push(argsStr);
+        }
+
         userEvents.push({
           type: 'user.tool_approval',
           threadId: pending.threadId,
           toolCallId: ref.id,
           approval: shouldDeny
-            ? { status: 'deny', reason: 'User chose to keep this app for manual inspection' }
+            ? { status: 'deny', reason: 'User intentionally denied this action to keep access for now' }
             : { status: 'allow' },
         });
       }
@@ -169,35 +180,86 @@ async function main() {
       { afterEventId: lastEventId },
       { timeoutInSeconds: 300 }
     );
-    await client.sessions.createTurnEvents(session.id, turnId, {
-      events: userEvents,
-    });
+    await client.sessions.createTurnEvents(session.id, turnId, { events: userEvents });
     currentStream = resumeStream;
   }
 
-  console.log('\n================ E2E SUMMARY ================');
-  console.log('Final status       :', finalStatus);
-  console.log('Daytona sandbox    :', sandboxCreatedId ?? 'not provisioned');
-  console.log('Subagents spawned  :', subagents.length, subagents);
-  console.log('Question pauses    :', questionPauses.length);
-  console.log('Approval pauses    :', approvalPauses.length);
-  console.log('\n--- FINAL REPORT ---\n');
-  console.log(finalOutput);
+  return {
+    finalStatus,
+    sandboxCreatedId,
+    subagents,
+    questionPauses,
+    approvalPauses,
+    deniedCalls,
+    erasureApprovalsWithBody,
+    finalOutput,
+  };
+}
 
-  const stateAfter = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
-  console.log('\n--- PERSISTED STATE DELTAS ---');
-  console.log('Revoked grants     :', stateAfter.memory?.revoked_grants);
-  console.log('Unsubscribed       :', stateAfter.memory?.unsubscribed_domains);
-  console.log('Pending erasures   :', stateAfter.memory?.pending_erasure_requests?.map((e) => `${e.domain} (${e.ticket_id})`));
-  console.log('Whitelist apps     :', stateAfter.memory?.whitelist_apps?.map((w) => w.domain));
+async function main() {
+  const mode = process.argv.includes('--run2-only')
+    ? 'run2'
+    : process.argv.includes('--run1-only')
+      ? 'run1'
+      : 'both';
 
-  assert.equal(finalStatus, 'done', `Expected turn status done, got ${finalStatus}`);
-  assert.ok(approvalPauses.length >= 1, 'Expected at least 1 compulsory tool approval pause');
-  assert.ok(
-    (stateAfter.memory?.revoked_grants?.length ?? 0) >= 1,
-    'Expected at least 1 persisted OAuth revocation'
-  );
-  console.log('\nE2E LIVE TRUEFORGE VERIFICATION PASSED!');
+  const client = new TrueForge({ baseUrl: BASE_URL, timeoutInSeconds: 300 });
+
+  if (mode === 'run1' || mode === 'both') {
+    const r1 = await runAuditSession(client, RUN1_PROMPT, {
+      denyFirstMatch: ['oauth-007', 'snapslide.example', 'oauth-006', 'resumeboost.example'],
+    });
+    console.log('\n================ RUN #1 SUMMARY ================');
+    console.log('Final status            :', r1.finalStatus);
+    console.log('Daytona sandbox         :', r1.sandboxCreatedId ?? 'not provisioned');
+    console.log('Question pauses         :', r1.questionPauses.length);
+    console.log('Approval pauses         :', r1.approvalPauses.length);
+    console.log('Denied calls tested     :', r1.deniedCalls.length);
+    console.log('Erasure previews shown  :', r1.erasureApprovalsWithBody);
+    console.log('\n--- RUN #1 REPORT ---\n');
+    console.log(r1.finalOutput);
+
+    const stateAfterR1 = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
+    console.log('\n--- STATE AFTER RUN #1 ---');
+    console.log('Revoked grants   :', stateAfterR1.memory?.revoked_grants);
+    console.log('Unsubscribed     :', stateAfterR1.memory?.unsubscribed_domains);
+    console.log('Pending erasures :', stateAfterR1.memory?.pending_erasure_requests?.map((e) => `${e.domain} (${e.ticket_id})`));
+    console.log('Whitelist apps   :', stateAfterR1.memory?.whitelist_apps?.map((w) => w.domain));
+
+    assert.equal(r1.finalStatus, 'done', `Run #1 failed: ${r1.finalStatus}`);
+    assert.ok(r1.sandboxCreatedId, 'Expected Daytona sandbox provisioning in Run #1');
+    assert.ok(r1.approvalPauses.length >= 2, 'Expected multiple compulsory approval pauses in Run #1');
+    assert.ok(r1.erasureApprovalsWithBody.length >= 1, 'Expected email_subject + email_body inside erasure approval payload');
+    assert.ok((stateAfterR1.memory?.revoked_grants?.length ?? 0) >= 1, 'Expected persisted revocations');
+  }
+
+  if (mode === 'run2') {
+    const stateBeforeR2 = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
+    const erasuresBefore = stateBeforeR2.memory?.pending_erasure_requests?.length ?? 0;
+
+    const r2 = await runAuditSession(client, RUN2_PROMPT);
+    console.log('\n================ RUN #2 (MEMORY CONTINUITY) SUMMARY ================');
+    console.log('Final status    :', r2.finalStatus);
+    console.log('Daytona sandbox :', r2.sandboxCreatedId ?? 'not provisioned');
+    console.log('Question pauses :', r2.questionPauses.length);
+    console.log('Approval pauses :', r2.approvalPauses.length);
+    console.log('\n--- RUN #2 REPORT ---\n');
+    console.log(r2.finalOutput);
+
+    const stateAfterR2 = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
+    assert.equal(r2.finalStatus, 'done', `Run #2 failed: ${r2.finalStatus}`);
+    // PixelCart was whitelisted in Run #1, so Run #2 must NOT re-ask about PixelCart!
+    const reAskedPixelCart = r2.questionPauses.some((q) =>
+      String(q.question ?? '').toLowerCase().includes('pixelcart')
+    );
+    assert.equal(reAskedPixelCart, false, 'Run #2 should remember PixelCart is whitelisted');
+    assert.ok(
+      (stateAfterR2.memory?.pending_erasure_requests?.length ?? 0) >= erasuresBefore,
+      'Expected SLA tickets preserved across runs'
+    );
+  }
+
+  console.log('\nE2E HARDENING VERIFICATION PASSED!');
 }
 
 main().catch((err) => {

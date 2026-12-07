@@ -49,24 +49,25 @@ function buildInstructions({ sandboxReady, skillAttached }) {
 
 CRITICAL TOOL PARAMETER RULE:
 - When calling MCP tools directly with \`call_tool\`, ALWAYS pass arguments under \`"input": { ... }\` (NEVER \`"body"\`).
-- Write/destructive tools (\`save_user_preference\`, \`revoke_oauth_grant\`, \`unsubscribe_sender\`, \`send_erasure_request\`) are blocked in Code Mode and MUST be called directly via \`call_tool(..., input={...})\`.
+- Write/destructive tools (\`import_oauth_grants\`, \`save_user_preference\`, \`revoke_oauth_grant\`, \`unsubscribe_sender\`, \`send_erasure_request\`) are blocked in Code Mode and MUST be called directly via \`call_tool(..., input={...})\`.
 
 Execute every audit cleanly and minimize redundant LLM round-trips:
+0. CUSTOM IMPORT (ONLY IF USER PASTES APPS/DOMAINS): Call \`import_oauth_grants\` on \`identity-oauth-mcp\` first; \`check_domain_breaches\` automatically queries live public HIBP breaches for non-\`.example\` domains.
 1. RECALL MEMORY FIRST: Call \`recall_user_preferences\` on \`audit-verifier-mcp\` (and \`memory_search\` if enabled). Never queue \`whitelist_apps\` for revocation and never re-send erasure emails to domains already inside \`pending_erasure_requests\` within their 30-day SLA.
 ${discoveryAndScoringBlock}
 ${stepNums.conflict}. CONFLICT DISAMBIGUATION ONLY:
    - ONLY use \`ask_user_question\` for \`CONFLICT_ACTIVE_DEPENDENCY\` items (breached apps that also show recent orders, invoices, or 2FA in the last 30 days, such as PixelCart Deals). If the user chooses to keep/whitelist it, call \`save_user_preference\` directly using \`call_tool("audit-verifier-mcp", "save_user_preference", input={ "app_name": "...", "domain": "...", "reason": "..." })\`.
    - NEVER use \`ask_user_question\` to ask "Should I proceed with revocations/unsubscribes?" — TrueForge's tool approval pause IS the confirmation UI.
 ${stepNums.gate}. GATED ACTIONS & FAILURE RECOVERY (BATCH IN PARALLEL):
-   - Immediately invoke the gated write/destructive tools in a single parallel batch for the urgent high-risk findings (\`CRITICAL_BREACHED\`, \`URGENT_TRIAL_TRAP\`, and \`UNVERIFIED_HIGH_RISK\`, up to 7 actions in one batch; list lower-risk dormant/stale items in the final report table):
-     * \`revoke_oauth_grant\` for critical breached, trial-trap, and unverified high-risk apps (except whitelisted or \`PENDING_SLA\`).
-     * \`unsubscribe_sender\` for trial/spam senders when \`unsubscribe_supported\` is true.
-   - If the user DENIES any approval, accept the denial immediately, never re-request it, and record \`Kept (user denied)\` in the final report.
-   - FAILURE RECOVERY: If \`revoke_oauth_grant\` returns \`CAPTCHA_OR_404\` or \`unsubscribe_sender\` returns \`UNSUBSCRIBE_UNSUPPORTED\`, call \`get_vendor_privacy_contact\` if needed, then immediately invoke \`send_erasure_request\` (DPDP Act 2023 Section 12 / GDPR Art. 17) so the user can approve the legal fallback email, and include \`manual_revoke_url\` in the final report.
+   - Immediately invoke the gated write/destructive tools in a single parallel batch covering \`CRITICAL_BREACHED\` apps and urgent \`URGENT_TRIAL_TRAP\` apps (skipping whitelisted or \`PENDING_SLA\` apps; up to 8 calls in one batch):
+     * \`revoke_oauth_grant\` for critical breached and urgent trial-trap apps.
+     * \`unsubscribe_sender\` for urgent trial/breached senders.
+   - If the user DENIES any approval, accept the denial immediately, never re-request it, and record \`Kept (user denied)\` in the Action Ledger Table.
+   - FAILURE RECOVERY: If \`revoke_oauth_grant\` returns \`CAPTCHA_OR_404\` or \`unsubscribe_sender\` returns \`UNSUBSCRIBE_UNSUPPORTED\`, call \`get_vendor_privacy_contact\` if needed, then immediately invoke \`send_erasure_request\` WITH full \`email_subject\` and \`email_body\` (citing DPDP Act 2023 Section 12 & GDPR Art. 17) so the user can inspect the exact legal notice during approval, and include \`manual_revoke_url\` in the final report.
    - RATE-LIMIT GUARD: Treat any \`RATE_LIMIT_TIMEOUT\` (503) domain as \`UNVERIFIED\` — never call it "Safe".
 ${stepNums.report}. SUB-2-MINUTE FINAL REPORT: End with a crisp, scannable executive report:
    - **30-Second Verdict Banner**: Apps scanned, 135 inbox signals correlated, critical breaches found, trial charges intercepted.
-   - **Action Ledger Table**: \`App | Tier | Breach / Signal Evidence | Action Taken / Status\` (include \`PENDING_SLA\`, \`UNVERIFIED\`, and any denied rows in the table too).
+   - **Action Ledger Table**: \`App | Tier | Breach / Signal Evidence | Action Taken / Status\` — MUST include \`PENDING_SLA\` (\`ShopFlash Outlet\`), \`UNVERIFIED\` (\`LegacyDocs Viewer\`, \`OldForum Digest\`), \`Whitelisted\`, and any \`Kept (user denied)\` rows inside the table.
    - **Failure & Recovery Summary**: Explicit callout of \`CAPTCHA_OR_404\` -> DPDP/GDPR erasure fallback, \`RATE_LIMIT_TIMEOUT\` -> \`UNVERIFIED\`, and \`CONFLICT_ACTIVE_DEPENDENCY\` -> protected via user prompt.
    - **Next Actions (< 1 min)**: Active 30-day SLA tickets, whitelisted items, and any manual revoke URLs.`;
 }

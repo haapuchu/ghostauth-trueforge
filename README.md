@@ -8,11 +8,11 @@ Built for **Code Relay 5.0 (IIT Bhubaneswar) — Agentic AI & Automation** on **
 
 - **TrueForge Harness (`http://localhost:8790`)**: Orchestrates Gemini free-tier model routing, dynamic parallel sub-agents, context management (`preload: false`, compaction, large-tool-response offloading), `ask_user_question`, Generative UI, and compulsory human **Tool Approval** gates.
 - **4 Local Streamable HTTP MCP Servers (`src/mcp/`)**:
-  1. `identity-oauth-mcp` (`:8101/mcp`) — Lists connected OAuth apps, scopes, and dormancy; executes gated `revoke_oauth_grant` (simulates `CAPTCHA_OR_404` failure on legacy portals like `quickpdf.example`).
-  2. `inbox-signals-mcp` (`:8102/mcp`) — Paginated inbox digest/search across 135 synthetic receipts, 2FA OTPs, upcoming trial renewals, and newsletters; executes gated `unsubscribe_sender` and `send_erasure_request` (DPDP Act 2023 / GDPR Art. 17).
-  3. `breach-intel-mcp` (`:8103/mcp`) — Domain breach lookup (simulates `503 RATE_LIMIT_TIMEOUT` on `legacydocs.example` / `oldforum.example`) + vendor privacy contact discovery.
-  4. `audit-verifier-mcp` (`:8104/mcp`) — Runs `skills/digital-hygiene-audit/scripts/score_audit.py` for deterministic risk correlation and persists cross-run user whitelist/SLA memory in `data/runtime_state.json`.
-- **TrueForge Skill (`skills/digital-hygiene-audit/SKILL.md`)**: Progressive-disclosure playbook + failure/erasure escalation rules (`references/failure-and-erasure-playbook.md`) + deterministic scorer (`scripts/score_audit.py`).
+  1. `identity-oauth-mcp` (`:8101/mcp`) — Lists connected OAuth apps, scopes, and dormancy; supports `import_oauth_grants` for pasting custom app lists; executes gated `revoke_oauth_grant` (simulates `CAPTCHA_OR_404` failure on legacy portals like `quickpdf.example`).
+  2. `inbox-signals-mcp` (`:8102/mcp`) — Paginated inbox digest/search + 65 KB `dump_all_inbox_signals` across 135 synthetic receipts, 2FA OTPs, upcoming trial renewals, and newsletters; executes gated `unsubscribe_sender` and `send_erasure_request` (with full DPDP Act 2023 / GDPR Art. 17 `email_subject` & `email_body` previewed during approval).
+  3. `breach-intel-mcp` (`:8103/mcp`) — Checks synthetic `.example` breach/timeout fixtures (`503 RATE_LIMIT_TIMEOUT` on `legacydocs.example` / `oldforum.example`) **plus** live public Have I Been Pwned (`/api/v3/breaches`) lookup for real domains, and vendor privacy contact discovery.
+  4. `audit-verifier-mcp` (`:8104/mcp`) — Deterministic Python footprint correlation fallback and persistent cross-run user preference memory in `data/runtime_state.json`.
+- **TrueForge Skill & Daytona Sandbox (`skills/digital-hygiene-audit/SKILL.md`)**: Mounted into TrueForge's Daytona sandbox (`/opt/tfy/skills/digital-hygiene-audit`), running [score_audit.py](skills/digital-hygiene-audit/scripts/score_audit.py) via TrueForge Code Mode (`mcp_client.call_tool`).
 
 ## Quick Run (Local Free-Tier Mode)
 

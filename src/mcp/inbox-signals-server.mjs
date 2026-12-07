@@ -179,7 +179,7 @@ export function startInboxSignalsServer(port = 8102) {
         'send_erasure_request',
         {
           description:
-            'IRREVERSIBLE: Send a formal DPDP Act 2023 / GDPR Art. 17 permanent account & data erasure request to a vendor privacy email. Requires human approval.',
+            'IRREVERSIBLE: Send a formal DPDP Act 2023 / GDPR Art. 17 permanent account & data erasure request to a vendor privacy email. Include email_subject and email_body so the user sees the exact notice during approval.',
           inputSchema: {
             domain: z.string().describe('Vendor domain (e.g. quickpdf.example)'),
             app_name: z.string().describe('Human-readable app name'),
@@ -189,6 +189,14 @@ export function startInboxSignalsServer(port = 8102) {
               .optional()
               .describe('Applicable framework (default: DPDP Act 2023 Section 12 & GDPR Art. 17)'),
             reason: z.string().describe('Why permanent erasure is requested (e.g. breach or failed revoke)'),
+            email_subject: z
+              .string()
+              .optional()
+              .describe('Exact subject line previewed to the user in the Allow/Deny approval gate'),
+            email_body: z
+              .string()
+              .optional()
+              .describe('Exact formal erasure email body previewed to the user in the Allow/Deny approval gate'),
           },
           annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false },
         },
@@ -198,6 +206,8 @@ export function startInboxSignalsServer(port = 8102) {
           privacy_email,
           legal_basis = 'DPDP Act 2023 Section 12 & GDPR Art. 17',
           reason,
+          email_subject,
+          email_body,
         }) => {
           const state = loadRuntimeState();
           const normalized = domain.toLowerCase();
@@ -218,6 +228,14 @@ export function startInboxSignalsServer(port = 8102) {
             });
           }
 
+          const userEmail = state.memory.user_email ?? 'user@example.com';
+          const resolvedSubject =
+            email_subject?.trim() ||
+            `Formal Data & Account Erasure Request (${legal_basis}) — ${app_name}`;
+          const resolvedBody =
+            email_body?.trim() ||
+            `Dear ${app_name} Data Protection Officer,\n\nPursuant to ${legal_basis}, please permanently erase all personal data, OAuth tokens, and account records associated with ${userEmail} on ${normalized}.\nReason: ${reason}\n\nPlease confirm completion within 30 days.\n\nSincerely,\n${userEmail}`;
+
           const ticketId = `ER-${Math.floor(1000 + Math.random() * 9000)}`;
           const record = {
             domain: normalized,
@@ -228,6 +246,8 @@ export function startInboxSignalsServer(port = 8102) {
             sla_days: 30,
             legal_basis,
             reason,
+            email_subject: resolvedSubject,
+            email_body: resolvedBody,
             status: 'sent_awaiting_vendor_confirmation',
           };
           state.memory.pending_erasure_requests.push(record);
@@ -244,6 +264,7 @@ export function startInboxSignalsServer(port = 8102) {
             app_name,
             sent_to: privacy_email,
             legal_basis,
+            email_subject: resolvedSubject,
             sla_days: 30,
             status: record.status,
           });
