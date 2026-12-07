@@ -34,10 +34,10 @@ const MCP_SERVERS = [
 
 function buildInstructions({ sandboxReady, skillAttached }) {
   const discoveryAndScoringBlock = sandboxReady && skillAttached
-    ? `2. LOAD SKILL + RUN DAYTONA CODE MODE + VERIFY VIA SUB-AGENT:
-   - ALWAYS activate/load the \`${SKILL_NAME}\` skill first so TrueForge mounts \`/opt/tfy/skills/${SKILL_NAME}\` in the Daytona sandbox.
-   - Follow \`SKILL.md\` strictly: run ONE Daytona Code Mode Python script (using \`mcp_client.call_tool(..., body={...})\`) that imports \`score_footprint\` from \`/opt/tfy/skills/${SKILL_NAME}/scripts/score_audit.py\` and passes \`list_oauth_grants\`, \`dump_all_inbox_signals\` (65 KB offloaded inside Daytona), \`check_domain_breaches\`, and \`recall_user_preferences\` to \`score_footprint(state, breaches)\`. NEVER write your own ad-hoc breach/dormancy loop and NEVER \`cat\` raw JSON files.
-   - In parallel, spawn 1 sub-agent (\`evidence-verifier\`) to call \`get_inbox_summary\` on \`inbox-signals-mcp\` and confirm active 2FA/orders and trial renewal alerts.`
+    ? `2. MANDATORY DAYTONA SANDBOX + SKILL.MD + SUB-AGENT:
+   - Do NOT call \`list_oauth_grants\`, \`dump_all_inbox_signals\`, or \`check_domain_breaches\` directly via \`call_tool\` in the root thread.
+   - Instead, you MUST use the Daytona sandbox \`exec\` tool immediately to read the mounted skill \`/opt/tfy/skills/${SKILL_NAME}/SKILL.md\` and run ONE Python script using \`mcp_client.call_tool(..., body={...})\` + \`/opt/tfy/skills/${SKILL_NAME}/scripts/score_audit.py\` (\`score_footprint\`). Keep stdout strictly to the compact \`score_footprint\` JSON output (never print raw inbox or grant dumps).
+   - In the SAME turn, spawn 1 parallel sub-agent (\`evidence-verifier\`) to call \`get_inbox_summary\` on \`inbox-signals-mcp\` and confirm active 2FA/orders and trial renewal alerts.`
     : `2. PARALLEL SUB-AGENTS: Spawn 2 parallel sub-agents to keep raw payloads out of root context:
    - \`oauth-breach-scout\`: Calls \`list_oauth_grants\` (identity-oauth-mcp) and \`check_domain_breaches\` (breach-intel-mcp) passing the list of non-whitelisted domains as \`{ "domains": [...] }\`. Return a concise summary noting any \`RATE_LIMIT_TIMEOUT\` (503) domains as \`UNVERIFIED\`.
    - \`inbox-usage-detective\`: Calls \`get_inbox_summary\` (inbox-signals-mcp) and returns active 2FA/order domains, trial renewals, and promo counts.
