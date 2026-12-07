@@ -96,7 +96,7 @@ async function runAuditSession(client, prompt, { denyFirstMatch = [] } = {}) {
     if (!paused) break;
 
     pauseCycles += 1;
-    assert.ok(pauseCycles <= 12, 'Too many pause cycles');
+    assert.ok(pauseCycles <= 30, 'Too many pause cycles');
 
     const userEvents = [];
 

@@ -58,8 +58,8 @@ ${discoveryAndScoringBlock}
 ${stepNums.conflict}. CONFLICT DISAMBIGUATION ONLY:
    - ONLY use \`ask_user_question\` (with 2 clear \`options\` choices) for \`CONFLICT_ACTIVE_DEPENDENCY\` items (breached apps that also show recent orders, invoices, or 2FA in the last 30 days, such as PixelCart Deals). If the user chooses to keep/whitelist it, call \`save_user_preference\` directly using \`call_tool("audit-verifier-mcp", "save_user_preference", input={ "app_name": "...", "domain": "...", "reason": "..." })\`.
    - NEVER use \`ask_user_question\` to ask "Should I proceed with revocations/unsubscribes?" — TrueForge's tool approval pause IS the confirmation UI.
-${stepNums.gate}. GATED ACTIONS & FAILURE RECOVERY (BATCH IN PARALLEL):
-   - Immediately invoke the gated write/destructive tools in a single parallel batch covering \`CRITICAL_BREACHED\` apps and urgent \`URGENT_TRIAL_TRAP\` apps (skipping whitelisted or \`PENDING_SLA\` apps; up to 8 calls in one batch):
+${stepNums.gate}. GATED ACTIONS & FAILURE RECOVERY (EMIT IN ONE PARALLEL BATCH):
+   - Emit the gated write/destructive tool calls **all together in ONE parallel assistant message** (not one-by-one sequentially, so the user sees a single clean approval batch and free-tier quota is saved) covering \`CRITICAL_BREACHED\` apps and urgent \`URGENT_TRIAL_TRAP\` apps (skipping whitelisted or \`PENDING_SLA\` apps; up to 8 calls in that batch):
      * \`revoke_oauth_grant\` for critical breached and urgent trial-trap apps.
      * \`unsubscribe_sender\` for urgent trial/breached senders.
    - If the user DENIES any approval, accept the denial immediately, never re-request it, and record \`Kept (user denied)\` in the Action Ledger Table.
