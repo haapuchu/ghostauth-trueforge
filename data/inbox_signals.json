@@ -1,0 +1,1358 @@
+[
+  {
+    "msg_id": "msg-001",
+    "sender": "noreply@github.example",
+    "domain": "github.example",
+    "subject": "[GitHub] Security alert: new SSH key added",
+    "category": "security_2fa",
+    "received_at": "2026-12-05T06:00:00Z",
+    "snippet": "A new SSH key was added to your account aarav-dev.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-002",
+    "sender": "alerts@hdfc-alerts.example",
+    "domain": "hdfc-alerts.example",
+    "subject": "UPI Debit Alert: INR 420.00 at Metro Rail",
+    "category": "finance_receipt",
+    "received_at": "2026-12-04T06:00:00Z",
+    "snippet": "Transaction reference 63490122. Keep alerts active.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-003",
+    "sender": "sso@uniportal.example",
+    "domain": "uniportal.example",
+    "subject": "Your UniPortal OTP: 884210",
+    "category": "security_2fa",
+    "received_at": "2026-12-05T06:00:00Z",
+    "snippet": "Use OTP 884210 to sign in to Exam & Course Portal.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-004",
+    "sender": "billing@notion.example",
+    "domain": "notion.example",
+    "subject": "Invoice #INV-2026-119 for Notion Plus",
+    "category": "billing_invoice",
+    "received_at": "2026-11-28T06:00:00Z",
+    "snippet": "Paid USD 10.00 for November 2026 workspace renewal.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-005",
+    "sender": "orders@pixelcart.example",
+    "domain": "pixelcart.example",
+    "subject": "Order #PC-98412 Shipped - Arriving Dec 8",
+    "category": "active_order",
+    "received_at": "2026-12-03T06:00:00Z",
+    "snippet": "Your USB-C Hub order (INR 2,199, prepaid) is in transit.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-006",
+    "sender": "auth@pixelcart.example",
+    "domain": "pixelcart.example",
+    "subject": "PixelCart Login Verification Code: 419022",
+    "category": "security_2fa",
+    "received_at": "2026-12-02T06:00:00Z",
+    "snippet": "One-time sign-in code requested from Chrome on Windows.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-007",
+    "sender": "billing@resumeboost.example",
+    "domain": "resumeboost.example",
+    "subject": "Your 14-day Pro Trial ends in 3 days",
+    "category": "trial_renewal",
+    "received_at": "2026-12-05T06:00:00Z",
+    "snippet": "Auto-charge of INR 1,499/month scheduled on 2026-12-09.",
+    "amount": "INR 1,499/mo",
+    "renewal_date": "2026-12-09",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-008",
+    "sender": "noreply@snapslide.example",
+    "domain": "snapslide.example",
+    "subject": "Reminder: SnapSlide AI Pro trial converting soon",
+    "category": "trial_renewal",
+    "received_at": "2026-12-04T06:00:00Z",
+    "snippet": "Your card will be billed USD 29.00 on 2026-12-11 unless cancelled.",
+    "amount": "USD 29/mo",
+    "renewal_date": "2026-12-11",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-009",
+    "sender": "receipts@fitpulse.example",
+    "domain": "fitpulse.example",
+    "subject": "Upcoming quarterly renewal: FitPulse Tracker",
+    "category": "trial_renewal",
+    "received_at": "2026-12-01T06:00:00Z",
+    "snippet": "Quarterly plan INR 999 renews on 2026-12-15.",
+    "amount": "INR 999/quarter",
+    "renewal_date": "2026-12-15",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-010",
+    "sender": "security@cloudnotes.example",
+    "domain": "cloudnotes.example",
+    "subject": "Important Security Notice regarding CloudNotes Sync",
+    "category": "breach_notice",
+    "received_at": "2026-10-25T06:00:00Z",
+    "snippet": "Unauthorized access exposed OAuth tokens and email records. Contact privacy@cloudnotes.example.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-011",
+    "sender": "privacy@shopflash.example",
+    "domain": "shopflash.example",
+    "subject": "Re: Data Erasure Ticket #ER-7712 Received",
+    "category": "erasure_ack",
+    "received_at": "2026-11-24T06:00:00Z",
+    "snippet": "We received your deletion request under DPDP/GDPR. Processing within 30 days.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-012",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#6)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-30T06:00:00Z",
+    "snippet": "Promotional digest #6 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-013",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#7)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-29T06:00:00Z",
+    "snippet": "Promotional digest #7 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-014",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#8)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-28T06:00:00Z",
+    "snippet": "Promotional digest #8 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-015",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#9)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-27T06:00:00Z",
+    "snippet": "Promotional digest #9 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-016",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#10)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-26T06:00:00Z",
+    "snippet": "Promotional digest #10 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-017",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#11)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-25T06:00:00Z",
+    "snippet": "Promotional digest #11 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-018",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#12)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-24T06:00:00Z",
+    "snippet": "Promotional digest #12 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-019",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#13)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-23T06:00:00Z",
+    "snippet": "Promotional digest #13 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-020",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#14)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-22T06:00:00Z",
+    "snippet": "Promotional digest #14 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-021",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#15)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-21T06:00:00Z",
+    "snippet": "Promotional digest #15 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-022",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#16)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-20T06:00:00Z",
+    "snippet": "Promotional digest #16 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-023",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#17)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-19T06:00:00Z",
+    "snippet": "Promotional digest #17 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-024",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#18)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-18T06:00:00Z",
+    "snippet": "Promotional digest #18 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-025",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#19)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-17T06:00:00Z",
+    "snippet": "Promotional digest #19 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-026",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#20)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-16T06:00:00Z",
+    "snippet": "Promotional digest #20 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-027",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#21)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-15T06:00:00Z",
+    "snippet": "Promotional digest #21 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-028",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#22)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-14T06:00:00Z",
+    "snippet": "Promotional digest #22 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-029",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#23)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-13T06:00:00Z",
+    "snippet": "Promotional digest #23 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-030",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#24)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-12T06:00:00Z",
+    "snippet": "Promotional digest #24 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-031",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#25)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-11T06:00:00Z",
+    "snippet": "Promotional digest #25 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-032",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#26)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-10T06:00:00Z",
+    "snippet": "Promotional digest #26 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-033",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#27)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-09T06:00:00Z",
+    "snippet": "Promotional digest #27 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-034",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#28)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-08T06:00:00Z",
+    "snippet": "Promotional digest #28 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-035",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#29)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-07T06:00:00Z",
+    "snippet": "Promotional digest #29 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-036",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#30)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-06T06:00:00Z",
+    "snippet": "Promotional digest #30 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-037",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#31)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-05T06:00:00Z",
+    "snippet": "Promotional digest #31 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-038",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#32)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-04T06:00:00Z",
+    "snippet": "Promotional digest #32 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-039",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#33)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-03T06:00:00Z",
+    "snippet": "Promotional digest #33 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-040",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#34)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-02T06:00:00Z",
+    "snippet": "Promotional digest #34 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-041",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#35)",
+    "category": "promo_newsletter",
+    "received_at": "2026-11-01T06:00:00Z",
+    "snippet": "Promotional digest #35 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-042",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#36)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-31T06:00:00Z",
+    "snippet": "Promotional digest #36 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-043",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#37)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-30T06:00:00Z",
+    "snippet": "Promotional digest #37 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-044",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#38)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-29T06:00:00Z",
+    "snippet": "Promotional digest #38 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-045",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#39)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-28T06:00:00Z",
+    "snippet": "Promotional digest #39 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-046",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#40)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-27T06:00:00Z",
+    "snippet": "Promotional digest #40 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-047",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#41)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-26T06:00:00Z",
+    "snippet": "Promotional digest #41 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-048",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#42)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-25T06:00:00Z",
+    "snippet": "Promotional digest #42 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-049",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#43)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-24T06:00:00Z",
+    "snippet": "Promotional digest #43 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-050",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#44)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-23T06:00:00Z",
+    "snippet": "Promotional digest #44 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-051",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#45)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-22T06:00:00Z",
+    "snippet": "Promotional digest #45 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-052",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#46)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-21T06:00:00Z",
+    "snippet": "Promotional digest #46 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-053",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#47)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-20T06:00:00Z",
+    "snippet": "Promotional digest #47 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-054",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#48)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-19T06:00:00Z",
+    "snippet": "Promotional digest #48 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-055",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#49)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-18T06:00:00Z",
+    "snippet": "Promotional digest #49 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-056",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#50)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-17T06:00:00Z",
+    "snippet": "Promotional digest #50 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-057",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#51)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-16T06:00:00Z",
+    "snippet": "Promotional digest #51 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-058",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#52)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-15T06:00:00Z",
+    "snippet": "Promotional digest #52 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-059",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#53)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-14T06:00:00Z",
+    "snippet": "Promotional digest #53 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-060",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#54)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-13T06:00:00Z",
+    "snippet": "Promotional digest #54 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-061",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#55)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-12T06:00:00Z",
+    "snippet": "Promotional digest #55 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-062",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#56)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-11T06:00:00Z",
+    "snippet": "Promotional digest #56 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-063",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#57)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-10T06:00:00Z",
+    "snippet": "Promotional digest #57 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-064",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#58)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-09T06:00:00Z",
+    "snippet": "Promotional digest #58 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-065",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#59)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-08T06:00:00Z",
+    "snippet": "Promotional digest #59 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-066",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#60)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-07T06:00:00Z",
+    "snippet": "Promotional digest #60 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-067",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#61)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-06T06:00:00Z",
+    "snippet": "Promotional digest #61 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-068",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#62)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-05T06:00:00Z",
+    "snippet": "Promotional digest #62 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-069",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#63)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-04T06:00:00Z",
+    "snippet": "Promotional digest #63 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-070",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#64)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-03T06:00:00Z",
+    "snippet": "Promotional digest #64 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-071",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#65)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-02T06:00:00Z",
+    "snippet": "Promotional digest #65 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-072",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#66)",
+    "category": "promo_newsletter",
+    "received_at": "2026-10-01T06:00:00Z",
+    "snippet": "Promotional digest #66 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-073",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#67)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-30T06:00:00Z",
+    "snippet": "Promotional digest #67 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-074",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#68)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-29T06:00:00Z",
+    "snippet": "Promotional digest #68 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-075",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#69)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-28T06:00:00Z",
+    "snippet": "Promotional digest #69 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-076",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#70)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-27T06:00:00Z",
+    "snippet": "Promotional digest #70 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-077",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#71)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-26T06:00:00Z",
+    "snippet": "Promotional digest #71 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-078",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#72)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-25T06:00:00Z",
+    "snippet": "Promotional digest #72 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-079",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#73)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-24T06:00:00Z",
+    "snippet": "Promotional digest #73 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-080",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#74)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-23T06:00:00Z",
+    "snippet": "Promotional digest #74 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-081",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#75)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-22T06:00:00Z",
+    "snippet": "Promotional digest #75 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-082",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#76)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-21T06:00:00Z",
+    "snippet": "Promotional digest #76 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-083",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#77)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-20T06:00:00Z",
+    "snippet": "Promotional digest #77 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-084",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#78)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-19T06:00:00Z",
+    "snippet": "Promotional digest #78 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-085",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#79)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-18T06:00:00Z",
+    "snippet": "Promotional digest #79 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-086",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#80)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-17T06:00:00Z",
+    "snippet": "Promotional digest #80 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-087",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#81)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-16T06:00:00Z",
+    "snippet": "Promotional digest #81 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-088",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#82)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-15T06:00:00Z",
+    "snippet": "Promotional digest #82 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-089",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#83)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-14T06:00:00Z",
+    "snippet": "Promotional digest #83 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-090",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#84)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-13T06:00:00Z",
+    "snippet": "Promotional digest #84 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-091",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#85)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-12T06:00:00Z",
+    "snippet": "Promotional digest #85 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-092",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#86)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-11T06:00:00Z",
+    "snippet": "Promotional digest #86 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-093",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#87)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-10T06:00:00Z",
+    "snippet": "Promotional digest #87 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-094",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#88)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-09T06:00:00Z",
+    "snippet": "Promotional digest #88 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-095",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#89)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-08T06:00:00Z",
+    "snippet": "Promotional digest #89 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-096",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#90)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-07T06:00:00Z",
+    "snippet": "Promotional digest #90 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-097",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#91)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-06T06:00:00Z",
+    "snippet": "Promotional digest #91 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-098",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#92)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-05T06:00:00Z",
+    "snippet": "Promotional digest #92 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-099",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#93)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-04T06:00:00Z",
+    "snippet": "Promotional digest #93 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-100",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#94)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-03T06:00:00Z",
+    "snippet": "Promotional digest #94 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-101",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#95)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-02T06:00:00Z",
+    "snippet": "Promotional digest #95 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-102",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#96)",
+    "category": "promo_newsletter",
+    "received_at": "2026-09-01T06:00:00Z",
+    "snippet": "Promotional digest #96 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-103",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#97)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-31T06:00:00Z",
+    "snippet": "Promotional digest #97 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-104",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#98)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-30T06:00:00Z",
+    "snippet": "Promotional digest #98 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-105",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#99)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-29T06:00:00Z",
+    "snippet": "Promotional digest #99 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-106",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#100)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-28T06:00:00Z",
+    "snippet": "Promotional digest #100 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-107",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#101)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-27T06:00:00Z",
+    "snippet": "Promotional digest #101 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-108",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#102)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-26T06:00:00Z",
+    "snippet": "Promotional digest #102 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-109",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#103)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-25T06:00:00Z",
+    "snippet": "Promotional digest #103 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-110",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#104)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-24T06:00:00Z",
+    "snippet": "Promotional digest #104 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-111",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#105)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-23T06:00:00Z",
+    "snippet": "Promotional digest #105 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-112",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#106)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-22T06:00:00Z",
+    "snippet": "Promotional digest #106 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-113",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#107)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-21T06:00:00Z",
+    "snippet": "Promotional digest #107 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-114",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#108)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-20T06:00:00Z",
+    "snippet": "Promotional digest #108 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-115",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#109)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-19T06:00:00Z",
+    "snippet": "Promotional digest #109 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-116",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#110)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-18T06:00:00Z",
+    "snippet": "Promotional digest #110 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-117",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#111)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-17T06:00:00Z",
+    "snippet": "Promotional digest #111 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-118",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#112)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-16T06:00:00Z",
+    "snippet": "Promotional digest #112 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-119",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#113)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-15T06:00:00Z",
+    "snippet": "Promotional digest #113 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-120",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#114)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-14T06:00:00Z",
+    "snippet": "Promotional digest #114 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-121",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#115)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-13T06:00:00Z",
+    "snippet": "Promotional digest #115 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-122",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#116)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-12T06:00:00Z",
+    "snippet": "Promotional digest #116 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-123",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#117)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-11T06:00:00Z",
+    "snippet": "Promotional digest #117 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-124",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#118)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-10T06:00:00Z",
+    "snippet": "Promotional digest #118 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-125",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#119)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-09T06:00:00Z",
+    "snippet": "Promotional digest #119 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-126",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#120)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-08T06:00:00Z",
+    "snippet": "Promotional digest #120 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-127",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#121)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-07T06:00:00Z",
+    "snippet": "Promotional digest #121 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-128",
+    "sender": "news@quizspark.example",
+    "domain": "quizspark.example",
+    "subject": "New weekend trivia challenge waiting! (#122)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-06T06:00:00Z",
+    "snippet": "Promotional digest #122 from quizspark.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-129",
+    "sender": "promo@wallpaperhub.example",
+    "domain": "wallpaperhub.example",
+    "subject": "4K winter pack unlocked for members (#123)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-05T06:00:00Z",
+    "snippet": "Promotional digest #123 from wallpaperhub.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-130",
+    "sender": "updates@mailsort.example",
+    "domain": "mailsort.example",
+    "subject": "Clean your inbox faster with AI Pro (#124)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-04T06:00:00Z",
+    "snippet": "Promotional digest #124 from mailsort.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-131",
+    "sender": "digest@podcastclip.example",
+    "domain": "podcastclip.example",
+    "subject": "5 clips trending in AI & startups (#125)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-03T06:00:00Z",
+    "snippet": "Promotional digest #125 from podcastclip.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-132",
+    "sender": "promo@recipepin.example",
+    "domain": "recipepin.example",
+    "subject": "20-minute dinner ideas curated for you (#126)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-02T06:00:00Z",
+    "snippet": "Promotional digest #126 from recipepin.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-133",
+    "sender": "notify@quickpdf.example",
+    "domain": "quickpdf.example",
+    "subject": "Upgrade QuickPDF Convert for batch OCR (#127)",
+    "category": "promo_newsletter",
+    "received_at": "2026-08-01T06:00:00Z",
+    "snippet": "Promotional digest #127 from quickpdf.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": false
+  },
+  {
+    "msg_id": "msg-134",
+    "sender": "deals@flashcoupon.example",
+    "domain": "flashcoupon.example",
+    "subject": "FlashCoupon Daily: 70% off electronics (#128)",
+    "category": "promo_newsletter",
+    "received_at": "2026-07-31T06:00:00Z",
+    "snippet": "Promotional digest #128 from flashcoupon.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  },
+  {
+    "msg_id": "msg-135",
+    "sender": "digest@oldforum.example",
+    "domain": "oldforum.example",
+    "subject": "Weekly thread roundup you never opened (#129)",
+    "category": "promo_newsletter",
+    "received_at": "2026-07-30T06:00:00Z",
+    "snippet": "Promotional digest #129 from oldforum.example. Click unsubscribe or update preferences in account settings. No purchase or login activity recorded in recent billing cycle.",
+    "unsubscribe_supported": true
+  }
+]

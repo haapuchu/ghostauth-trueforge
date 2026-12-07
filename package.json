@@ -1,0 +1,19 @@
+{
+  "name": "ghostauth-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GhostAuth: Personal Breach, OAuth & Shadow-Account Kill-Switch built on TrueForge",
+  "scripts": {
+    "fixtures": "python scripts/generate_fixtures.py",
+    "start:mcp": "node src/mcp/start-all.mjs",
+    "start:trueforge": "powershell -ExecutionPolicy Bypass -File scripts/start-trueforge.ps1",
+    "test:mcp": "node scripts/test-mcp.mjs",
+    "setup:trueforge": "node src/setup-trueforge.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@truefoundry/trueforge-sdk": "^0.188.0",
+    "zod": "^4.6.7"
+  }
+}

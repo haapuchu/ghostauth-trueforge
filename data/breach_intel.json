@@ -1,0 +1,71 @@
+{
+  "simulate_timeout_domains": [
+    "legacydocs.example",
+    "oldforum.example"
+  ],
+  "breaches": [
+    {
+      "domain": "cloudnotes.example",
+      "breach_name": "CloudNotes 2025 Token Leak",
+      "breach_date": "2025-10-18",
+      "severity": "critical",
+      "exposed_data": [
+        "email",
+        "oauth_refresh_tokens",
+        "note_titles"
+      ],
+      "verified": true,
+      "recommended_action": "revoke_oauth_and_erase"
+    },
+    {
+      "domain": "quickpdf.example",
+      "breach_name": "QuickPDF 2026 S3 & DB Exposure",
+      "breach_date": "2026-04-09",
+      "severity": "critical",
+      "exposed_data": [
+        "email",
+        "password_hashes",
+        "uploaded_pdfs"
+      ],
+      "verified": true,
+      "recommended_action": "revoke_oauth_and_erase"
+    },
+    {
+      "domain": "pixelcart.example",
+      "breach_name": "PixelCart 2026 Partner Credential Stuffing",
+      "breach_date": "2026-08-22",
+      "severity": "high",
+      "exposed_data": [
+        "email",
+        "phone",
+        "shipping_city"
+      ],
+      "verified": true,
+      "recommended_action": "review_active_dependency_and_rotate"
+    },
+    {
+      "domain": "flashcoupon.example",
+      "breach_name": "FlashCoupon 2024 Marketing Dump",
+      "breach_date": "2024-11-03",
+      "severity": "medium",
+      "exposed_data": [
+        "email",
+        "marketing_preferences"
+      ],
+      "verified": true,
+      "recommended_action": "unsubscribe_and_revoke"
+    },
+    {
+      "domain": "shopflash.example",
+      "breach_name": "ShopFlash 2025 Customer Table",
+      "breach_date": "2025-07-14",
+      "severity": "high",
+      "exposed_data": [
+        "email",
+        "hashed_passwords"
+      ],
+      "verified": true,
+      "recommended_action": "await_existing_erasure_sla"
+    }
+  ]
+}

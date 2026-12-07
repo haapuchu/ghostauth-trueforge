@@ -1,0 +1,39 @@
+{
+  "user_email": "aarav.mehta.demo@example.com",
+  "whitelist_apps": [
+    {
+      "app_name": "GitHub",
+      "domain": "github.example",
+      "reason": "Daily developer account"
+    },
+    {
+      "app_name": "HDFC NetVault Alerts",
+      "domain": "hdfc-alerts.example",
+      "reason": "Primary bank alerts"
+    },
+    {
+      "app_name": "UniPortal Campus SSO",
+      "domain": "uniportal.example",
+      "reason": "University login"
+    },
+    {
+      "app_name": "Notion Workspace",
+      "domain": "notion.example",
+      "reason": "Active paid workspace"
+    }
+  ],
+  "erasure_law_preference": "DPDP Act 2023 / GDPR Art. 17",
+  "pending_erasure_requests": [
+    {
+      "domain": "shopflash.example",
+      "app_name": "ShopFlash Outlet",
+      "sent_at": "2026-11-24T06:00:00Z",
+      "ticket_id": "ER-7712",
+      "sla_days": 30,
+      "status": "awaiting_vendor_confirmation"
+    }
+  ],
+  "revoked_grants": [],
+  "unsubscribed_domains": [],
+  "audit_history": []
+}

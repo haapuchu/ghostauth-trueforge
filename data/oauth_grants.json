@@ -1,0 +1,402 @@
+[
+  {
+    "grant_id": "oauth-001",
+    "app_name": "CloudNotes Sync",
+    "domain": "cloudnotes.example",
+    "category": "productivity",
+    "scopes": [
+      "mail.read",
+      "drive.readonly",
+      "profile.email"
+    ],
+    "granted_at": "2025-04-05T06:00:00Z",
+    "last_token_refresh": "2026-04-05T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@cloudnotes.example",
+    "notes": "Old note-sync extension; unused for 8 months."
+  },
+  {
+    "grant_id": "oauth-002",
+    "app_name": "QuickPDF Convert",
+    "domain": "quickpdf.example",
+    "category": "utilities",
+    "scopes": [
+      "drive.file_full",
+      "mail.read",
+      "profile.basic"
+    ],
+    "granted_at": "2025-08-03T06:00:00Z",
+    "last_token_refresh": "2026-01-30T06:00:00Z",
+    "revoke_endpoint_behavior": "captcha_404",
+    "manual_revoke_url": "https://quickpdf.example/account/security-settings",
+    "privacy_email": "dpo@quickpdf.example",
+    "notes": "Free PDF converter used once last year; legacy revoke endpoint broken."
+  },
+  {
+    "grant_id": "oauth-003",
+    "app_name": "PixelCart Deals",
+    "domain": "pixelcart.example",
+    "category": "shopping",
+    "scopes": [
+      "mail.read",
+      "profile.email",
+      "contacts.readonly"
+    ],
+    "granted_at": "2025-11-21T06:00:00Z",
+    "last_token_refresh": "2026-12-02T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@pixelcart.example",
+    "notes": "Breached domain, but user has active shipment & 2FA logins this week."
+  },
+  {
+    "grant_id": "oauth-004",
+    "app_name": "LegacyDocs Viewer",
+    "domain": "legacydocs.example",
+    "category": "utilities",
+    "scopes": [
+      "drive.readonly",
+      "offline_access"
+    ],
+    "granted_at": "2024-12-16T06:00:00Z",
+    "last_token_refresh": "2025-10-22T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "support@legacydocs.example",
+    "notes": "Breach lookup intentionally simulates 503/429 rate-limit timeout."
+  },
+  {
+    "grant_id": "oauth-005",
+    "app_name": "OldForum Digest",
+    "domain": "oldforum.example",
+    "category": "social",
+    "scopes": [
+      "profile.email",
+      "contacts.readonly"
+    ],
+    "granted_at": "2024-06-29T06:00:00Z",
+    "last_token_refresh": "2025-03-26T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@oldforum.example",
+    "notes": "Second domain triggering simulated breach-intel timeout."
+  },
+  {
+    "grant_id": "oauth-006",
+    "app_name": "ResumeBoost Pro",
+    "domain": "resumeboost.example",
+    "category": "career",
+    "scopes": [
+      "drive.readonly",
+      "profile.email"
+    ],
+    "granted_at": "2026-11-25T06:00:00Z",
+    "last_token_refresh": "2026-11-25T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "billing@resumeboost.example",
+    "notes": "14-day trial auto-renews at INR 1,499/mo in 3 days."
+  },
+  {
+    "grant_id": "oauth-007",
+    "app_name": "SnapSlide AI",
+    "domain": "snapslide.example",
+    "category": "productivity",
+    "scopes": [
+      "drive.file_full",
+      "calendar.readonly"
+    ],
+    "granted_at": "2026-11-11T06:00:00Z",
+    "last_token_refresh": "2026-11-12T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "support@snapslide.example",
+    "notes": "30-day trial auto-renews at USD 29/mo in 5 days."
+  },
+  {
+    "grant_id": "oauth-008",
+    "app_name": "FitPulse Tracker",
+    "domain": "fitpulse.example",
+    "category": "health",
+    "scopes": [
+      "calendar.write",
+      "profile.email"
+    ],
+    "granted_at": "2026-05-30T06:00:00Z",
+    "last_token_refresh": "2026-06-09T06:00:00Z",
+    "revoke_endpoint_behavior": "captcha_404",
+    "manual_revoke_url": "https://fitpulse.example/billing/cancel",
+    "privacy_email": "privacy@fitpulse.example",
+    "notes": "Recurring quarterly billing notice found in inbox; revoke API blocked."
+  },
+  {
+    "grant_id": "oauth-009",
+    "app_name": "CampusRide Share",
+    "domain": "campusride.example",
+    "category": "travel",
+    "scopes": [
+      "contacts.read",
+      "profile.email",
+      "offline_access"
+    ],
+    "granted_at": "2025-06-14T06:00:00Z",
+    "last_token_refresh": "2025-11-11T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@campusride.example"
+  },
+  {
+    "grant_id": "oauth-010",
+    "app_name": "HackPoll Live",
+    "domain": "hackpoll.example",
+    "category": "events",
+    "scopes": [
+      "mail.read",
+      "profile.basic"
+    ],
+    "granted_at": "2025-10-02T06:00:00Z",
+    "last_token_refresh": "2025-10-03T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "team@hackpoll.example"
+  },
+  {
+    "grant_id": "oauth-011",
+    "app_name": "MailSort Cleaner",
+    "domain": "mailsort.example",
+    "category": "utilities",
+    "scopes": [
+      "mail.modify",
+      "mail.read",
+      "offline_access"
+    ],
+    "granted_at": "2026-01-10T06:00:00Z",
+    "last_token_refresh": "2026-02-14T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "dpo@mailsort.example"
+  },
+  {
+    "grant_id": "oauth-012",
+    "app_name": "MeetSched Bot",
+    "domain": "meetsched.example",
+    "category": "productivity",
+    "scopes": [
+      "calendar.write",
+      "contacts.read"
+    ],
+    "granted_at": "2026-03-01T06:00:00Z",
+    "last_token_refresh": "2026-04-10T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@meetsched.example"
+  },
+  {
+    "grant_id": "oauth-013",
+    "app_name": "FlashCoupon Finder",
+    "domain": "flashcoupon.example",
+    "category": "shopping",
+    "scopes": [
+      "mail.read",
+      "profile.email"
+    ],
+    "granted_at": "2025-07-14T06:00:00Z",
+    "last_token_refresh": "2025-07-24T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "unsubscribe@flashcoupon.example"
+  },
+  {
+    "grant_id": "oauth-014",
+    "app_name": "DocuSigno Lite",
+    "domain": "docusigno.example",
+    "category": "utilities",
+    "scopes": [
+      "drive.file_full",
+      "offline_access"
+    ],
+    "granted_at": "2025-10-22T06:00:00Z",
+    "last_token_refresh": "2025-12-06T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "legal@docusigno.example"
+  },
+  {
+    "grant_id": "oauth-015",
+    "app_name": "ShopFlash Outlet",
+    "domain": "shopflash.example",
+    "category": "shopping",
+    "scopes": [
+      "profile.email",
+      "contacts.readonly"
+    ],
+    "granted_at": "2025-04-15T06:00:00Z",
+    "last_token_refresh": "2026-01-25T06:00:00Z",
+    "revoke_endpoint_behavior": "captcha_404",
+    "manual_revoke_url": "https://shopflash.example/privacy",
+    "privacy_email": "privacy@shopflash.example",
+    "notes": "Seed memory shows erasure email already sent 12 days ago."
+  },
+  {
+    "grant_id": "oauth-016",
+    "app_name": "GitHub",
+    "domain": "github.example",
+    "category": "developer",
+    "scopes": [
+      "profile.email",
+      "repo.read"
+    ],
+    "granted_at": "2024-04-30T06:00:00Z",
+    "last_token_refresh": "2026-12-05T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@github.example"
+  },
+  {
+    "grant_id": "oauth-017",
+    "app_name": "HDFC NetVault Alerts",
+    "domain": "hdfc-alerts.example",
+    "category": "finance",
+    "scopes": [
+      "mail.readonly_alerts",
+      "profile.email"
+    ],
+    "granted_at": "2024-09-27T06:00:00Z",
+    "last_token_refresh": "2026-12-04T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@hdfc-alerts.example"
+  },
+  {
+    "grant_id": "oauth-018",
+    "app_name": "UniPortal Campus SSO",
+    "domain": "uniportal.example",
+    "category": "education",
+    "scopes": [
+      "profile.basic",
+      "calendar.readonly"
+    ],
+    "granted_at": "2025-09-12T06:00:00Z",
+    "last_token_refresh": "2026-12-05T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "it-help@uniportal.example"
+  },
+  {
+    "grant_id": "oauth-019",
+    "app_name": "Notion Workspace",
+    "domain": "notion.example",
+    "category": "productivity",
+    "scopes": [
+      "drive.readonly",
+      "profile.email"
+    ],
+    "granted_at": "2025-07-04T06:00:00Z",
+    "last_token_refresh": "2026-12-03T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@notion.example"
+  },
+  {
+    "grant_id": "oauth-020",
+    "app_name": "Figma Design",
+    "domain": "figma.example",
+    "category": "developer",
+    "scopes": [
+      "profile.basic"
+    ],
+    "granted_at": "2026-02-09T06:00:00Z",
+    "last_token_refresh": "2026-11-30T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@figma.example"
+  },
+  {
+    "grant_id": "oauth-021",
+    "app_name": "QuizSpark Trivia",
+    "domain": "quizspark.example",
+    "category": "entertainment",
+    "scopes": [
+      "profile.basic"
+    ],
+    "granted_at": "2026-04-05T06:00:00Z",
+    "last_token_refresh": "2026-05-30T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@quizspark.example"
+  },
+  {
+    "grant_id": "oauth-022",
+    "app_name": "WallpaperHub",
+    "domain": "wallpaperhub.example",
+    "category": "utilities",
+    "scopes": [
+      "profile.basic"
+    ],
+    "granted_at": "2026-02-19T06:00:00Z",
+    "last_token_refresh": "2026-04-20T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@wallpaperhub.example"
+  },
+  {
+    "grant_id": "oauth-023",
+    "app_name": "FontPreview Studio",
+    "domain": "fontpreview.example",
+    "category": "design",
+    "scopes": [
+      "profile.basic"
+    ],
+    "granted_at": "2026-01-05T06:00:00Z",
+    "last_token_refresh": "2026-03-11T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@fontpreview.example"
+  },
+  {
+    "grant_id": "oauth-024",
+    "app_name": "CodeBench Sandbox",
+    "domain": "codebench.example",
+    "category": "developer",
+    "scopes": [
+      "profile.basic"
+    ],
+    "granted_at": "2025-11-21T06:00:00Z",
+    "last_token_refresh": "2026-01-30T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@codebench.example"
+  },
+  {
+    "grant_id": "oauth-025",
+    "app_name": "RecipePin Board",
+    "domain": "recipepin.example",
+    "category": "lifestyle",
+    "scopes": [
+      "profile.basic"
+    ],
+    "granted_at": "2025-10-07T06:00:00Z",
+    "last_token_refresh": "2025-12-21T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@recipepin.example"
+  },
+  {
+    "grant_id": "oauth-026",
+    "app_name": "PodcastClip Notes",
+    "domain": "podcastclip.example",
+    "category": "media",
+    "scopes": [
+      "profile.basic"
+    ],
+    "granted_at": "2025-08-23T06:00:00Z",
+    "last_token_refresh": "2025-11-11T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@podcastclip.example"
+  },
+  {
+    "grant_id": "oauth-027",
+    "app_name": "EventBadge QR",
+    "domain": "eventbadge.example",
+    "category": "events",
+    "scopes": [
+      "profile.basic"
+    ],
+    "granted_at": "2025-07-09T06:00:00Z",
+    "last_token_refresh": "2025-10-02T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@eventbadge.example"
+  },
+  {
+    "grant_id": "oauth-028",
+    "app_name": "StudyTimer Pomodoro",
+    "domain": "studytimer.example",
+    "category": "education",
+    "scopes": [
+      "profile.basic"
+    ],
+    "granted_at": "2025-05-25T06:00:00Z",
+    "last_token_refresh": "2025-08-23T06:00:00Z",
+    "revoke_endpoint_behavior": "ok",
+    "privacy_email": "privacy@studytimer.example"
+  }
+]
