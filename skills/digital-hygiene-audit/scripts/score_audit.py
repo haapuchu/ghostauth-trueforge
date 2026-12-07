@@ -209,46 +209,46 @@ def score_footprint(
             reasons.append(f"Recently active ({dormant_days}d ago)")
 
         summary_counts[tier] += 1
-        findings.append(
-            {
-                "grant_id": g["grant_id"],
-                "app_name": g["app_name"],
-                "domain": domain,
-                "tier": tier,
-                "conflict": conflict,
-                "dormant_days": dormant_days,
-                "risky_scopes": risky_scopes,
-                "breach_status": (
-                    "unverified_timeout"
-                    if is_unverified
-                    else ("breached" if breach else "none_known")
-                ),
-                "breach_details": breach,
-                "recent_active_signals": [
-                    {
-                        "msg_id": s["msg_id"],
-                        "category": s["category"],
-                        "subject": s["subject"],
-                        "received_at": s["received_at"],
-                    }
-                    for s in recent_active_signals
-                ],
-                "trial_alerts": [
-                    {
-                        "msg_id": s["msg_id"],
-                        "amount": s.get("amount"),
-                        "renewal_date": s.get("renewal_date"),
-                        "subject": s["subject"],
-                    }
-                    for s in trial_signals
-                ],
-                "promo_email_count": promo_count,
-                "already_unsubscribed": domain in unsubscribed_domains,
-                "privacy_email": g.get("privacy_email"),
-                "recommended_action": recommended_action,
-                "reasons": reasons,
-            }
-        )
+        item: dict[str, Any] = {
+            "grant_id": g["grant_id"],
+            "app_name": g["app_name"],
+            "domain": domain,
+            "tier": tier,
+            "conflict": conflict,
+            "dormant_days": dormant_days,
+            "risky_scopes": risky_scopes,
+            "breach_status": (
+                "unverified_timeout"
+                if is_unverified
+                else ("breached" if breach else "none_known")
+            ),
+            "already_unsubscribed": domain in unsubscribed_domains,
+            "privacy_email": g.get("privacy_email"),
+            "recommended_action": recommended_action,
+            "reasons": reasons,
+        }
+        if breach:
+            item["breach_name"] = breach.get("breach_name")
+            item["breach_severity"] = breach.get("severity")
+        if recent_active_signals:
+            item["recent_active_signals"] = [
+                {
+                    "category": s["category"],
+                    "subject": s["subject"],
+                    "received_at": s["received_at"][:10],
+                }
+                for s in recent_active_signals
+            ]
+        if trial_signals:
+            item["trial_alerts"] = [
+                {
+                    "amount": s.get("amount"),
+                    "renewal_date": s.get("renewal_date"),
+                    "subject": s["subject"],
+                }
+                for s in trial_signals
+            ]
+        findings.append(item)
 
     tier_order = {
         "CONFLICT_ACTIVE_DEPENDENCY": 0,
@@ -293,22 +293,22 @@ def score_footprint(
         "priority_findings": [
             f
             for f in findings
-            if f["tier"] not in {"ACTIVE_SAFE", "KEEP_WHITELISTED"}
+            if f["tier"]
+            not in {"ACTIVE_SAFE", "KEEP_WHITELISTED", "STALE_LOW_RISK"}
         ],
+        "stale_low_risk_count": summary_counts.get("STALE_LOW_RISK", 0),
         "protected_or_safe": [
             {
-                "grant_id": f["grant_id"],
                 "app_name": f["app_name"],
                 "domain": f["domain"],
                 "tier": f["tier"],
-                "reasons": f["reasons"],
             }
             for f in findings
             if f["tier"] in {"ACTIVE_SAFE", "KEEP_WHITELISTED"}
         ],
         "top_promo_senders": sorted(
             promo_by_domain.values(), key=lambda x: -x["count"]
-        ),
+        )[:5],
     }
 
 

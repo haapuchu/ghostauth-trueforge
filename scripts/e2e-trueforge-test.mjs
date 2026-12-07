@@ -27,6 +27,7 @@ async function main() {
   const toolResponses = [];
   const approvalPauses = [];
   const questionPauses = [];
+  let sandboxCreatedId = null;
 
   let turnId;
   let lastEventId;
@@ -51,6 +52,9 @@ async function main() {
       if (event.type === 'turn.created') {
         turnId = event.turnId;
         console.log(`[turn.created] ${turnId}`);
+      } else if (event.type === 'sandbox.created') {
+        sandboxCreatedId = event.sandboxId ?? 'created';
+        console.log(`[sandbox.created] ${sandboxCreatedId}`);
       } else if (event.type === 'thread.created') {
         subagents.push(event.title);
         console.log(`[subagent.start] ${event.title} (${event.threadId})`);
@@ -58,7 +62,7 @@ async function main() {
         console.log(`[subagent.done] ${event.threadId} -> ${event.state?.status}`);
       } else if (event.type === 'tool.response') {
         toolResponses.push(event);
-        const preview = String(event.content ?? '').slice(0, 140).replace(/\s+/g, ' ');
+        const preview = String(event.content ?? '').slice(0, 180).replace(/\s+/g, ' ');
         console.log(`[tool.response] (${event.threadId}) ${preview}`);
       } else if (event.type === 'tool.approval_required') {
         pendingApprovals.push(event);
@@ -142,15 +146,18 @@ async function main() {
         approvalPauses.push({ name, args: argsStr });
         toolCalls.push(name);
 
-        // Allow critical revocations, trial unsubscribes, and DPDP erasure fallbacks
-        // Deny any accidental revocation on pixelcart if ever proposed
-        const shouldDeny = argsStr.includes('oauth-003') || argsStr.includes('pixelcart');
+        // Allow critical revocations, trial unsubscribes, and DPDP erasure fallbacks.
+        // Intentionally DENY LegacyDocs Viewer (oauth-004) or PixelCart (oauth-003) to test the Deny path!
+        const shouldDeny =
+          argsStr.includes('oauth-003') ||
+          argsStr.includes('pixelcart') ||
+          argsStr.includes('oauth-004');
         userEvents.push({
           type: 'user.tool_approval',
           threadId: pending.threadId,
           toolCallId: ref.id,
           approval: shouldDeny
-            ? { status: 'deny', reason: 'Active prepaid order / 2FA dependency — do not revoke' }
+            ? { status: 'deny', reason: 'User chose to keep this app for manual inspection' }
             : { status: 'allow' },
         });
       }
@@ -170,6 +177,7 @@ async function main() {
 
   console.log('\n================ E2E SUMMARY ================');
   console.log('Final status       :', finalStatus);
+  console.log('Daytona sandbox    :', sandboxCreatedId ?? 'not provisioned');
   console.log('Subagents spawned  :', subagents.length, subagents);
   console.log('Question pauses    :', questionPauses.length);
   console.log('Approval pauses    :', approvalPauses.length);
