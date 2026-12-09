@@ -4,8 +4,8 @@
   --bg-inset: #eae5da;
   --bg-dark: #14161b;
   --ink-primary: #14161b;
-  --ink-secondary: #525763;
-  --ink-muted: #787d88;
+  --ink-secondary: #4a4f59;
+  --ink-muted: #707580;
   --border-hairline: #d8d1c4;
   --border-strong: #14161b;
   --accent-danger: #d92d20;
@@ -38,11 +38,10 @@ body,
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle archival paper dot-grid texture */
 .ga-page {
   min-height: 100dvh;
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(rgba(20, 22, 27, 0.06) 1px, transparent 0);
+  background-image: radial-gradient(rgba(20, 22, 27, 0.055) 1px, transparent 0);
   background-size: 22px 22px;
   display: flex;
   flex-direction: column;
@@ -59,9 +58,9 @@ body,
   max-width: 1520px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.3fr auto;
-  gap: 24px;
-  align-items: end;
+  grid-template-columns: 1.45fr auto;
+  gap: 28px;
+  align-items: start;
 }
 
 .ga-kicker {
@@ -71,7 +70,7 @@ body,
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-danger);
   margin-bottom: 6px;
@@ -90,17 +89,39 @@ body,
   font-family: var(--font-display);
   font-size: clamp(28px, 3vw, 38px);
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
 }
 
-.ga-subtitle {
-  margin: 8px 0 0;
-  font-size: 14px;
+.ga-story-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ga-story-card {
+  padding: 10px 12px;
+  border-left: 2px solid var(--border-strong);
+  background: var(--bg-canvas);
+}
+
+.ga-story-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--ink-secondary);
-  max-width: 68ch;
+  margin-bottom: 4px;
+}
+
+.ga-story-text {
+  margin: 0;
+  font-size: 13px;
   line-height: 1.45;
+  color: var(--ink-primary);
 }
 
 .ga-actions {
@@ -109,6 +130,7 @@ body,
   gap: 10px;
   align-items: center;
   justify-content: flex-end;
+  padding-top: 8px;
 }
 
 .ga-btn {
@@ -160,6 +182,105 @@ body,
 .ga-btn-sm {
   padding: 6px 11px;
   font-size: 12px;
+}
+
+/* TrueForge Architecture Strip */
+.ga-platform-band {
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.ga-platform-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 14px 28px;
+}
+
+.ga-platform-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ga-platform-heading {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.ga-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ga-platform-card {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ga-platform-card.lit {
+  border-color: var(--accent-safe);
+  background: var(--accent-safe-soft);
+}
+
+.ga-platform-card.held {
+  border-color: var(--accent-danger);
+  background: var(--accent-danger-soft);
+}
+
+.ga-platform-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ga-platform-card-title {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.ga-platform-card-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.ga-platform-card-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.ga-platform-card.lit .ga-platform-card-tag {
+  border-color: var(--accent-safe);
+  color: var(--accent-safe);
+  font-weight: 600;
+}
+
+.ga-platform-card.held .ga-platform-card-tag {
+  border-color: var(--accent-danger);
+  color: var(--accent-danger);
+  font-weight: 600;
 }
 
 /* Metric Ribbon */
@@ -218,36 +339,13 @@ body,
   color: var(--ink-secondary);
 }
 
-.ga-sponsor-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.ga-chip {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 3px 9px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  color: var(--ink-secondary);
-}
-
-.ga-chip.active {
-  border-color: var(--accent-safe);
-  background: var(--accent-safe-soft);
-  color: var(--accent-safe);
-  font-weight: 600;
-}
-
 /* Main Split Workspace */
 .ga-workspace {
   flex: 1 1 auto;
   max-width: 1520px;
   width: 100%;
   margin: 0 auto;
-  padding: 22px 28px 36px;
+  padding: 20px 28px 36px;
   display: grid;
   grid-template-columns: minmax(0, 1.48fr) minmax(360px, 1fr);
   gap: 24px;
@@ -432,7 +530,6 @@ body,
   border-color: var(--border-hairline);
 }
 
-/* Custom Import Drawer */
 .ga-drawer {
   margin: 14px 18px;
   padding: 14px;
@@ -452,7 +549,6 @@ body,
   resize: vertical;
 }
 
-/* SLA Section */
 .ga-sla-grid {
   padding: 14px 18px;
   display: grid;
@@ -478,7 +574,7 @@ body,
   border: 1px solid var(--border-hairline);
 }
 
-/* Right Rail: TrueForge Harness & Gates */
+/* Right Rail */
 .ga-rail {
   display: flex;
   flex-direction: column;
@@ -487,34 +583,6 @@ body,
   top: 18px;
 }
 
-.ga-telemetry-grid {
-  padding: 12px 16px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  border-bottom: 1px solid var(--border-hairline);
-  background: var(--bg-canvas);
-}
-
-.ga-tel-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 9px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-
-.ga-tel-item.lit {
-  border-color: var(--accent-safe);
-  background: var(--accent-safe-soft);
-  color: var(--accent-safe);
-  font-weight: 600;
-}
-
-/* Conflict Card */
 .ga-conflict-box {
   margin: 14px 16px;
   padding: 14px;
@@ -529,7 +597,6 @@ body,
   color: #78350f;
 }
 
-/* Approval Gate Box */
 .ga-gate-box {
   margin: 14px 16px;
   padding: 14px;
@@ -610,7 +677,6 @@ body,
   color: var(--ink-secondary);
 }
 
-/* Report Markdown */
 .ga-report {
   padding: 16px 18px;
   font-size: 13px;
@@ -644,7 +710,6 @@ body,
   font-size: 11px;
 }
 
-/* Trace Timeline */
 .ga-trace-list {
   max-height: 220px;
   overflow-y: auto;
@@ -687,8 +752,10 @@ body,
   background: var(--bg-canvas);
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1080px) {
   .ga-masthead-inner,
+  .ga-story-grid,
+  .ga-platform-grid,
   .ga-workspace {
     grid-template-columns: 1fr;
   }

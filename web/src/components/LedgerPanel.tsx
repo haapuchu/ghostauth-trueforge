@@ -15,15 +15,15 @@ function tierBadge(tier: string): { label: string; cls: string } {
     case 'CRITICAL_BREACHED':
       return { label: 'Critical Breach', cls: 'danger' };
     case 'CONFLICT_ACTIVE_DEPENDENCY':
-      return { label: 'Active Conflict', cls: 'warn' };
+      return { label: 'Active Order Conflict', cls: 'warn' };
     case 'URGENT_TRIAL_TRAP':
-      return { label: 'Trial Trap', cls: 'warn' };
+      return { label: 'Trial Renewal', cls: 'warn' };
     case 'UNVERIFIED_HIGH_RISK':
-      return { label: 'Unverified 503', cls: 'warn' };
+      return { label: 'Lookup Timed Out (503)', cls: 'warn' };
     case 'PENDING_SLA':
-      return { label: '30d SLA Active', cls: 'safe' };
+      return { label: '30d Deletion Ticket', cls: 'safe' };
     case 'DORMANT_HIGH_SCOPE':
-      return { label: 'Dormant Scope', cls: 'neutral' };
+      return { label: 'Dormant Access', cls: 'neutral' };
     default:
       return { label: tier.replace(/_/g, ' '), cls: 'neutral' };
   }
@@ -73,11 +73,11 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
   }, [findings, tab, query]);
 
   return (
-    <section className="ga-panel" aria-label="Connected Footprint Ledger">
+    <section className="ga-panel" aria-label="Connected Apps">
       <div className="ga-panel-header">
         <h2 className="ga-panel-title">
           <ShieldAlert size={17} />
-          Connected OAuth &amp; Inbox Footprint Ledger
+          Connected Apps &amp; Inbox Activity
         </h2>
         <button
           type="button"
@@ -85,15 +85,15 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
           onClick={() => setShowImport((v) => !v)}
         >
           <Upload size={14} />
-          {showImport ? 'Hide Custom Import' : 'Test Custom Domains (Live HIBP)'}
+          {showImport ? 'Hide Domain Import' : 'Check Your Own Domains'}
         </button>
       </div>
 
       {showImport && (
         <div className="ga-drawer">
           <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 6 }}>
-            Paste real domains or OAuth JSON — GhostAuth will import via{' '}
-            <code>import_oauth_grants</code> and check live public Have I Been Pwned records:
+            Paste domains or app JSON. GhostAuth adds them via{' '}
+            <code>import_oauth_grants</code> and checks live Have I Been Pwned records.
           </div>
           <textarea
             className="ga-textarea"
@@ -111,7 +111,7 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
                 setShowImport(false);
               }}
             >
-              Import &amp; Audit via Live HIBP
+              Import and Check Breaches
             </button>
           </div>
         </div>
@@ -123,7 +123,7 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
           className={`ga-tab ${tab === 'priority' ? 'selected' : ''}`}
           onClick={() => setTab('priority')}
         >
-          Priority Queue ({findings.length})
+          Needs Attention ({findings.length})
         </button>
         <button
           type="button"
@@ -137,14 +137,14 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
           className={`ga-tab ${tab === 'trials' ? 'selected' : ''}`}
           onClick={() => setTab('trials')}
         >
-          Trial Traps ({ledger?.scored.totals.tier_breakdown.URGENT_TRIAL_TRAP ?? 0})
+          Trials ({ledger?.scored.totals.tier_breakdown.URGENT_TRIAL_TRAP ?? 0})
         </button>
         <button
           type="button"
           className={`ga-tab ${tab === 'conflicts' ? 'selected' : ''}`}
           onClick={() => setTab('conflicts')}
         >
-          Conflicts &amp; 503 Timeouts (
+          Conflicts &amp; Timeouts (
           {(ledger?.scored.totals.tier_breakdown.CONFLICT_ACTIVE_DEPENDENCY ?? 0) +
             (ledger?.scored.totals.tier_breakdown.UNVERIFIED_HIGH_RISK ?? 0)}
           )
@@ -154,14 +154,14 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
           className={`ga-tab ${tab === 'slas' ? 'selected' : ''}`}
           onClick={() => setTab('slas')}
         >
-          30d Erasure SLAs ({slas.length})
+          Deletion Tickets ({slas.length})
         </button>
         <button
           type="button"
           className={`ga-tab ${tab === 'protected' ? 'selected' : ''}`}
           onClick={() => setTab('protected')}
         >
-          Revoked &amp; Whitelisted ({revoked.length + safeApps.length})
+          Revoked &amp; Kept ({revoked.length + safeApps.length})
         </button>
       </div>
 
@@ -170,7 +170,7 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
           <input
             type="search"
             className="ga-input"
-            placeholder="Filter apps, domains, breaches, or trial signals..."
+            placeholder="Filter by app, domain, breach, or trial..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -186,10 +186,10 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
                 <span className="ga-badge safe">{sla.ticket_id}</span>
               </div>
               <div className="ga-domain">
-                {sla.domain} · {sla.privacy_email ?? 'privacy contact'}
+                {sla.domain} ({sla.privacy_email ?? 'privacy contact'})
               </div>
               <div style={{ fontSize: 12, marginTop: 6, color: 'var(--ink-secondary)' }}>
-                {sla.legal_basis ?? 'DPDP Act 2023 / GDPR Art. 17'} · {sla.sla_days}-day SLA
+                {sla.legal_basis ?? 'DPDP Act 2023 / GDPR Art. 17'} ({sla.sla_days}-day window)
               </div>
               {sla.email_subject && (
                 <pre>
@@ -201,7 +201,7 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
           ))}
           {slas.length === 0 && (
             <div style={{ padding: 18, color: 'var(--ink-secondary)' }}>
-              No active DPDP/GDPR erasure tickets yet.
+              No open deletion requests right now.
             </div>
           )}
         </div>
@@ -210,9 +210,9 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
           <table className="ga-table">
             <thead>
               <tr>
-                <th>Application</th>
+                <th>App</th>
                 <th>Status</th>
-                <th>Details</th>
+                <th>Reason</th>
               </tr>
             </thead>
             <tbody>
@@ -225,7 +225,7 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
                   <td>
                     <span className="ga-badge safe">Revoked</span>
                   </td>
-                  <td>OAuth access permanently disconnected</td>
+                  <td>OAuth token disconnected</td>
                 </tr>
               ))}
               {whitelisted.map((w) => (
@@ -237,7 +237,7 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
                   <td>
                     <span className="ga-badge safe">
                       <Lock size={10} style={{ marginRight: 4, verticalAlign: 'middle' }} />
-                      Whitelisted
+                      Kept
                     </span>
                   </td>
                   <td>{w.reason}</td>
@@ -252,9 +252,9 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
                       <div className="ga-domain">{s.domain}</div>
                     </td>
                     <td>
-                      <span className="ga-badge neutral">Active Safe</span>
+                      <span className="ga-badge neutral">Active</span>
                     </td>
-                    <td>Recent legitimate activity, no known breach</td>
+                    <td>Used recently, no breach found</td>
                   </tr>
                 ))}
             </tbody>
@@ -265,10 +265,10 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
           <table className="ga-table">
             <thead>
               <tr>
-                <th>Application</th>
-                <th>Risk Tier</th>
-                <th>Scopes &amp; Dormancy</th>
-                <th>Forensic Evidence</th>
+                <th>App</th>
+                <th>Status</th>
+                <th>Permissions &amp; Age</th>
+                <th>What We Found</th>
               </tr>
             </thead>
             <tbody>
@@ -298,7 +298,7 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
                           <span className="ga-scope">profile.basic</span>
                         )}
                       </div>
-                      <div className="ga-domain">{item.dormant_days}d since token refresh</div>
+                      <div className="ga-domain">{item.dormant_days}d since last refresh</div>
                     </td>
                     <td>
                       <div style={{ fontSize: 12, lineHeight: 1.4 }}>
@@ -310,7 +310,7 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
                             size={11}
                             style={{ marginRight: 4, verticalAlign: 'text-bottom' }}
                           />
-                          Active dependency: {item.recent_active_signals[0].subject}
+                          Recent activity: {item.recent_active_signals[0].subject}
                         </div>
                       )}
                     </td>
@@ -320,7 +320,7 @@ export function LedgerPanel({ ledger, running, onImportDomains }: LedgerPanelPro
               {filteredFindings.length === 0 && (
                 <tr>
                   <td colSpan={4} style={{ textAlign: 'center', color: 'var(--ink-secondary)' }}>
-                    No matching items in this queue.
+                    Nothing in this view right now.
                   </td>
                 </tr>
               )}

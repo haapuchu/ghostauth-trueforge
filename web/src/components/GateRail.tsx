@@ -2,12 +2,12 @@ import { useState } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
+  AlertTriangle,
   CheckCircle2,
   Cpu,
   Send,
   ShieldCheck,
   Terminal,
-  AlertTriangle,
 } from 'lucide-react';
 import type {
   PendingApprovalItem,
@@ -18,9 +18,6 @@ import type {
 interface GateRailProps {
   running: boolean;
   turnStatus: string;
-  sandboxId: string | null;
-  subagents: string[];
-  skillRead: boolean;
   pendingQuestions: PendingQuestionItem[];
   pendingApprovals: PendingApprovalItem[];
   decisions: Record<string, 'allow' | 'deny'>;
@@ -33,12 +30,22 @@ interface GateRailProps {
   onSendCustomPrompt: (text: string) => void;
 }
 
+function actionLabel(toolName: string): string {
+  switch (toolName) {
+    case 'revoke_oauth_grant':
+      return 'Revoke OAuth';
+    case 'unsubscribe_sender':
+      return 'Unsubscribe';
+    case 'send_erasure_request':
+      return 'Send Deletion Email';
+    default:
+      return toolName;
+  }
+}
+
 export function GateRail({
   running,
   turnStatus,
-  sandboxId,
-  subagents,
-  skillRead,
   pendingQuestions,
   pendingApprovals,
   decisions,
@@ -54,13 +61,24 @@ export function GateRail({
   const [promptDraft, setPromptDraft] = useState('');
   const [showRawTrace, setShowRawTrace] = useState(false);
 
+  const statusLabel =
+    turnStatus === 'paused'
+      ? 'Waiting for you'
+      : turnStatus === 'done'
+        ? 'Complete'
+        : turnStatus === 'running'
+          ? 'Running'
+          : turnStatus === 'error'
+            ? 'Error'
+            : 'Ready';
+
   return (
-    <aside className="ga-rail" aria-label="TrueForge Agent & Human Gate Rail">
+    <aside className="ga-rail" aria-label="Live Audit and Approvals">
       <section className="ga-panel">
         <div className="ga-panel-header">
           <h2 className="ga-panel-title">
             <Cpu size={17} />
-            TrueForge Harness &amp; Human Gate
+            Live Audit &amp; Approvals
           </h2>
           <span
             className={`ga-badge ${
@@ -73,48 +91,17 @@ export function GateRail({
                     : 'neutral'
             }`}
           >
-            {turnStatus || 'Standby'}
+            {statusLabel}
           </span>
-        </div>
-
-        {/* Live TrueForge Capability Telemetry */}
-        <div className="ga-telemetry-grid">
-          <div className={`ga-tel-item ${sandboxId ? 'lit' : ''}`}>
-            <span>Daytona Sandbox</span>
-            <span>{sandboxId ? 'Active' : 'Idle'}</span>
-          </div>
-          <div className={`ga-tel-item ${skillRead ? 'lit' : ''}`}>
-            <span>Git SKILL.md</span>
-            <span>{skillRead ? 'Mounted' : 'Ready'}</span>
-          </div>
-          <div className={`ga-tel-item ${subagents.length > 0 ? 'lit' : ''}`}>
-            <span>Sub-Agents</span>
-            <span>{subagents.length > 0 ? `${subagents.length} ran` : 'Ready'}</span>
-          </div>
-          <div
-            className={`ga-tel-item ${
-              pendingApprovals.length > 0 || pendingQuestions.length > 0 ? 'lit' : ''
-            }`}
-          >
-            <span>HITL Gate</span>
-            <span>
-              {pendingApprovals.length > 0
-                ? `${pendingApprovals.length} held`
-                : pendingQuestions.length > 0
-                  ? 'Question'
-                  : 'Enforced'}
-            </span>
-          </div>
         </div>
 
         {errorMsg && (
           <div className="ga-gate-box" role="alert">
-            <div className="ga-gate-title">Turn Error</div>
+            <div className="ga-gate-title">Something went wrong</div>
             <div style={{ fontSize: 12, marginTop: 4 }}>{errorMsg}</div>
           </div>
         )}
 
-        {/* Active Conflict Question Card */}
         {pendingQuestions.map((q) => (
           <div key={q.toolCallId} className="ga-conflict-box">
             <h4>
@@ -122,7 +109,7 @@ export function GateRail({
                 size={15}
                 style={{ marginRight: 6, verticalAlign: 'text-bottom' }}
               />
-              Conflict Disambiguation Required
+              Check this before removing access
             </h4>
             <p style={{ margin: '0 0 10px', fontSize: 13, lineHeight: 1.45 }}>
               {q.question}
@@ -145,7 +132,7 @@ export function GateRail({
                     className="ga-input"
                     value={customAnswer}
                     onChange={(e) => setCustomAnswer(e.target.value)}
-                    placeholder="e.g. Keep and whitelist PixelCart Deals"
+                    placeholder="e.g. Keep PixelCart Deals for now"
                   />
                   <button
                     type="button"
@@ -167,13 +154,11 @@ export function GateRail({
           </div>
         ))}
 
-        {/* Compulsory Tool Approval Gate */}
         {pendingApprovals.length > 0 && (
           <div className="ga-gate-box">
             <div className="ga-gate-head">
               <h4 className="ga-gate-title">
-                HOLD — {pendingApprovals.length} Irreversible Action
-                {pendingApprovals.length > 1 ? 's' : ''} Pending Sign-Off
+                Waiting for your approval ({pendingApprovals.length})
               </h4>
               <button
                 type="button"
@@ -181,7 +166,7 @@ export function GateRail({
                 onClick={onSubmitApprovals}
               >
                 <ShieldCheck size={14} />
-                Confirm Decisions
+                Submit Decisions
               </button>
             </div>
 
@@ -192,14 +177,14 @@ export function GateRail({
                   <div className="ga-gate-item-top">
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span className="ga-badge danger">{item.toolName}</span>
+                        <span className="ga-badge danger">{actionLabel(item.toolName)}</span>
                         <strong style={{ fontSize: 13 }}>
                           {item.targetApp || item.targetDomain || item.grantId}
                         </strong>
                       </div>
                       <div className="ga-domain">
                         {item.serverName}
-                        {item.targetDomain ? ` · ${item.targetDomain}` : ''}
+                        {item.targetDomain ? ` | ${item.targetDomain}` : ''}
                         {item.privacyEmail ? ` -> ${item.privacyEmail}` : ''}
                       </div>
                       {item.reason && (
@@ -229,7 +214,7 @@ export function GateRail({
 
                   {(item.emailSubject || item.emailBody) && (
                     <div className="ga-email-preview">
-                      <strong>Legal Notice Preview:</strong>{' '}
+                      <strong>Email Preview:</strong>{' '}
                       {item.emailSubject ?? 'DPDP / GDPR Erasure Request'}
                       {item.emailBody && <pre>{item.emailBody}</pre>}
                     </div>
@@ -240,7 +225,6 @@ export function GateRail({
           </div>
         )}
 
-        {/* Executive Sub-2-Minute Report */}
         {finalReport ? (
           <div className="ga-report">
             <div
@@ -256,7 +240,7 @@ export function GateRail({
               }}
             >
               <CheckCircle2 size={14} />
-              Actionable Report (&lt; 2 min review)
+              Audit Summary (under 2 min review)
             </div>
             <Markdown remarkPlugins={[remarkGfm]}>{finalReport}</Markdown>
           </div>
@@ -264,16 +248,14 @@ export function GateRail({
           !running &&
           pendingApprovals.length === 0 &&
           pendingQuestions.length === 0 && (
-            <div style={{ padding: 18, fontSize: 13, color: 'var(--ink-secondary)', lineHeight: 1.5 }}>
-              Click <strong>Run Footprint Audit</strong> above to stream a live TrueForge turn:
-              Daytona will mount <code>SKILL.md</code>, score all 28 grants &amp; 135 inbox signals
-              in Python, pause on any active-order conflicts, and hold every irreversible action here
-              for your explicit <strong>Allow / Deny</strong> sign-off.
+            <div style={{ padding: 18, fontSize: 13, color: 'var(--ink-secondary)', lineHeight: 1.55 }}>
+              Click <strong>Run Audit</strong> at the top right to start. TrueForge will spin up a
+              Daytona sandbox, score all 28 apps and 135 emails, ask you about any active order
+              conflicts, and pause here before removing access or sending deletion notices.
             </div>
           )
         )}
 
-        {/* Collapsible Live Trace Log */}
         <div
           style={{
             borderTop: '1px solid var(--border-hairline)',
@@ -285,14 +267,14 @@ export function GateRail({
         >
           <span className="ga-stat-label">
             <Terminal size={12} style={{ marginRight: 5, verticalAlign: 'middle' }} />
-            Harness Trace ({traces.length} events)
+            Execution Log ({traces.length} events)
           </span>
           <button
             type="button"
             className="ga-btn ga-btn-sm"
             onClick={() => setShowRawTrace((v) => !v)}
           >
-            {showRawTrace ? 'Hide Trace' : 'Show Trace'}
+            {showRawTrace ? 'Hide Log' : 'Show Log'}
           </button>
         </div>
 
@@ -321,7 +303,7 @@ export function GateRail({
             className="ga-input"
             value={promptDraft}
             onChange={(e) => setPromptDraft(e.target.value)}
-            placeholder="Optional custom command (e.g. Check adobe.com breach)..."
+            placeholder="Ask a follow-up or check a domain (e.g. Check adobe.com)..."
             disabled={running}
           />
           <button
@@ -330,7 +312,7 @@ export function GateRail({
             disabled={running || !promptDraft.trim()}
           >
             <Send size={13} />
-            Run
+            Send
           </button>
         </form>
       </section>

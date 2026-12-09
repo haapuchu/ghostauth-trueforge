@@ -158,10 +158,10 @@ export default function App() {
           pushTrace('info', 'turn', `Started turn ${event.turnId.slice(0, 12)}...`);
         } else if (event.type === 'sandbox.created') {
           setSandboxId(event.sandboxId ?? 'daytona');
-          pushTrace('sandbox', 'daytona', `Provisioned ${event.sandboxId ?? 'sandbox'}`);
+          pushTrace('sandbox', 'daytona', `Started ${event.sandboxId ?? 'sandbox'}`);
         } else if (event.type === 'thread.created') {
           setSubagents((prev) => [...prev, event.title]);
-          pushTrace('subagent', 'subagent', `Spawned ${event.title}`);
+          pushTrace('subagent', 'subagent', `Started ${event.title}`);
         } else if (event.type === 'thread.done') {
           pushTrace('subagent', 'subagent', `${event.threadId.slice(0, 8)} finished`);
         } else if (event.type === 'tool.response') {
@@ -187,11 +187,11 @@ export default function App() {
             pausedQuestions.push({
               threadId: event.threadId,
               toolCallId: ref.id,
-              question: parsed.question ?? 'Clarification requested by GhostAuth',
+              question: parsed.question ?? 'Confirm how to handle this app',
               options: Array.isArray(parsed.options) ? parsed.options : [],
             });
           }
-          pushTrace('pause', 'question', 'Paused for conflict disambiguation');
+          pushTrace('pause', 'question', 'Paused to check active order/login conflict');
         } else if (event.type === 'tool.approval_required') {
           for (const ref of event.toolCalls ?? []) {
             const msg = eventsRef.current.get(ref.sourceEventId);
@@ -207,7 +207,7 @@ export default function App() {
             );
             pausedApprovals.push(item);
           }
-          pushTrace('pause', 'approval', `Paused for human sign-off (${pausedApprovals.length})`);
+          pushTrace('pause', 'approval', `Waiting for approval (${pausedApprovals.length})`);
         } else if (event.type === 'turn.update' && event.state?.status === 'paused') {
           setTurnStatus('paused');
           setPendingQuestions(pausedQuestions);
@@ -228,7 +228,7 @@ export default function App() {
           setRunning(false);
           if (event.state?.status === 'done') {
             setFinalReport(extractTextContent(event.state.output?.content));
-            pushTrace('info', 'done', 'Audit finished (<2 min executive report ready)');
+            pushTrace('info', 'done', 'Audit finished');
           } else if (event.state?.status === 'error') {
             const msg = event.state.message ?? 'Turn failed';
             setErrorMsg(msg);
@@ -262,7 +262,7 @@ export default function App() {
           agent: { name: 'ghostauth' },
         });
         sessionIdRef.current = session.id;
-        pushTrace('info', 'session', `Created TrueForge session ${session.id.slice(0, 12)}...`);
+        pushTrace('info', 'session', `Opened TrueForge session ${session.id.slice(0, 12)}...`);
 
         const stream = await client.sessions.createTurnStream(session.id, {
           input: [{ type: 'user.message', content: prompt }],
@@ -338,7 +338,7 @@ export default function App() {
         toolCallId: item.toolCallId,
         approval:
           choice === 'deny'
-            ? { status: 'deny', reason: 'User denied action from GhostAuth Console' }
+            ? { status: 'deny', reason: 'User denied action from GhostAuth' }
             : { status: 'allow' },
       };
     });
@@ -395,14 +395,29 @@ export default function App() {
           <div>
             <div className="ga-kicker">
               <span className="ga-kicker-dot" />
-              Personal Breach, OAuth &amp; Shadow-Account Kill-Switch
+              Built on TrueForge, Daytona Sandbox &amp; Gemini
             </div>
-            <h1 className="ga-h1">GhostAuth Forensic Console</h1>
-            <p className="ga-subtitle">
-              Audits third-party OAuth permissions, live HIBP &amp; breach feeds, silent trial
-              renewals, and inbox dependencies inside an isolated Daytona sandbox — holding every
-              irreversible action behind human sign-off.
-            </p>
+            <h1 className="ga-h1">GhostAuth</h1>
+
+            <div className="ga-story-grid">
+              <div className="ga-story-card">
+                <div className="ga-story-label">The Problem</div>
+                <p className="ga-story-text">
+                  Over the years, people sign into dozens of apps with their email, forget old
+                  accounts that get breached, and miss free trials that auto-renew. Cleaning this up
+                  by hand takes hours, and revoking things blindly can lock you out of an active
+                  order or login.
+                </p>
+              </div>
+              <div className="ga-story-card">
+                <div className="ga-story-label">What GhostAuth Solves With TrueForge</div>
+                <p className="ga-story-text">
+                  GhostAuth checks your connected apps, recent inbox receipts, and breach records
+                  together inside TrueForge. It routes around broken opt-out links, remembers what
+                  you kept last time, and pauses for your click before changing anything permanent.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="ga-actions">
@@ -413,7 +428,7 @@ export default function App() {
               onClick={() => void startAudit(RUN1_PROMPT)}
             >
               <Play size={14} />
-              {running ? 'Audit Running...' : 'Run Footprint Audit'}
+              {running ? 'Audit Running...' : 'Run Audit'}
             </button>
             <button
               type="button"
@@ -422,7 +437,7 @@ export default function App() {
               onClick={() => void startAudit(RUN2_PROMPT)}
             >
               <RefreshCw size={14} />
-              Follow-Up (Memory Check)
+              Run Follow-Up
             </button>
             <button
               type="button"
@@ -437,6 +452,83 @@ export default function App() {
         </div>
       </header>
 
+      <section className="ga-platform-band" aria-label="How TrueForge Powers GhostAuth">
+        <div className="ga-platform-inner">
+          <div className="ga-platform-head">
+            <span className="ga-platform-heading">How This App Uses TrueForge</span>
+            <span className="ga-stat-label">
+              4 MCP Connectors · Gemini 3.1 Flash Lite · {totals?.total_inbox_signals_correlated ?? 135} Inbox Signals
+            </span>
+          </div>
+
+          <div className="ga-platform-grid">
+            <div
+              className={`ga-platform-card ${
+                pendingApprovals.length > 0 ? 'held' : turnStatus === 'done' ? 'lit' : ''
+              }`}
+            >
+              <div className="ga-platform-card-top">
+                <span className="ga-platform-card-title">1. Approval Pauses</span>
+                <span className="ga-platform-card-tag">
+                  {pendingApprovals.length > 0 ? `${pendingApprovals.length} waiting` : 'Compulsory'}
+                </span>
+              </div>
+              <p className="ga-platform-card-desc">
+                TrueForge holds revocations, unsubscribes, and legal deletion emails until you
+                review the details and click Allow or Deny.
+              </p>
+            </div>
+
+            <div className={`ga-platform-card ${sandboxId || skillRead ? 'lit' : ''}`}>
+              <div className="ga-platform-card-top">
+                <span className="ga-platform-card-title">2. Daytona Sandbox + SKILL.md</span>
+                <span className="ga-platform-card-tag">
+                  {sandboxId ? 'Running' : skillRead ? 'Loaded' : 'On Demand'}
+                </span>
+              </div>
+              <p className="ga-platform-card-desc">
+                Pulls 135 inbox records into an isolated Daytona container and runs our Python
+                scorer so raw email data never bloats the prompt.
+              </p>
+            </div>
+
+            <div
+              className={`ga-platform-card ${
+                pendingQuestions.length > 0 ? 'held' : subagents.length > 0 ? 'lit' : ''
+              }`}
+            >
+              <div className="ga-platform-card-top">
+                <span className="ga-platform-card-title">3. Sub-Agents + Conflict Check</span>
+                <span className="ga-platform-card-tag">
+                  {pendingQuestions.length > 0
+                    ? 'Asking you'
+                    : subagents.length > 0
+                      ? `${subagents.length} checked`
+                      : 'Active'}
+                </span>
+              </div>
+              <p className="ga-platform-card-desc">
+                A sub-agent checks recent orders and 2FA codes. If a breached site still has an
+                active delivery, GhostAuth stops and asks you first.
+              </p>
+            </div>
+
+            <div className={`ga-platform-card ${slas.length > 1 || whitelistCount > 4 ? 'lit' : ''}`}>
+              <div className="ga-platform-card-top">
+                <span className="ga-platform-card-title">4. Memory + Failure Fallback</span>
+                <span className="ga-platform-card-tag">
+                  {whitelistCount} kept · {slas.length} SLAs
+                </span>
+              </div>
+              <p className="ga-platform-card-desc">
+                Remembers kept apps and 30-day deletion tickets across runs, and drafts DPDP/GDPR
+                emails when a site blocks automatic removal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="ga-ribbon">
         <div className="ga-ribbon-inner">
           <div className="ga-stats">
@@ -444,19 +536,19 @@ export default function App() {
               <span className="ga-stat-num">
                 {totals?.active_grants_evaluated ?? 28}
               </span>
-              <span className="ga-stat-label">Active Grants</span>
+              <span className="ga-stat-label">Active Apps</span>
             </div>
             <div className="ga-stat">
               <span className="ga-stat-num danger">
                 {totals?.tier_breakdown.CRITICAL_BREACHED ?? 0}
               </span>
-              <span className="ga-stat-label">Critical Breaches</span>
+              <span className="ga-stat-label">Breached</span>
             </div>
             <div className="ga-stat">
               <span className="ga-stat-num warn">
                 {totals?.tier_breakdown.URGENT_TRIAL_TRAP ?? 0}
               </span>
-              <span className="ga-stat-label">Trial Traps</span>
+              <span className="ga-stat-label">Trial Renewals</span>
             </div>
             <div className="ga-stat">
               <span className="ga-stat-num safe">
@@ -466,19 +558,12 @@ export default function App() {
             </div>
             <div className="ga-stat">
               <span className="ga-stat-num safe">{slas.length}</span>
-              <span className="ga-stat-label">30d SLAs</span>
+              <span className="ga-stat-label">Deletion Tickets</span>
             </div>
             <div className="ga-stat">
               <span className="ga-stat-num">{whitelistCount}</span>
-              <span className="ga-stat-label">Whitelisted</span>
+              <span className="ga-stat-label">Kept Apps</span>
             </div>
-          </div>
-
-          <div className="ga-sponsor-strip">
-            <span className="ga-chip active">TrueForge Harness</span>
-            <span className={`ga-chip ${sandboxId ? 'active' : ''}`}>Daytona Sandbox</span>
-            <span className="ga-chip active">4 MCP Connectors</span>
-            <span className="ga-chip">Gemini 3.1 Flash Lite</span>
           </div>
         </div>
       </div>
@@ -492,9 +577,6 @@ export default function App() {
         <GateRail
           running={running}
           turnStatus={turnStatus}
-          sandboxId={sandboxId}
-          subagents={subagents}
-          skillRead={skillRead}
           pendingQuestions={pendingQuestions}
           pendingApprovals={pendingApprovals}
           decisions={decisions}
